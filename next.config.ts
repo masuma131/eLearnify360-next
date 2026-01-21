@@ -1,11 +1,6 @@
+import type { NextConfig } from 'next'
 import { withPayload } from '@payloadcms/next/withPayload'
 
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  experimental: {
-    reactCompiler: false,
-    // Explicitly disable other experiments too
-  },
-}
+const nextConfig: NextConfig = {}
 
 export default withPayload(nextConfig)
