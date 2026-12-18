@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T01:30:55Z",
+  "title": "Design System: eLearnify360",
+  "extensions": {
+    "colorMeta": {
+      "action-blue": {
+        "role": "primary",
+        "displayName": "Action Blue",
+        "canonical": "#2563eb",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#60a5fa",
+          "#bfdbfe",
+          "#eff6ff"
+        ]
+      },
+      "action-blue-deep": {
+        "role": "primary",
+        "displayName": "Action Blue Deep",
+        "canonical": "#1d4ed8",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#60a5fa",
+          "#bfdbfe",
+          "#eff6ff"
+        ]
+      },
+      "action-blue-light": {
+        "role": "primary",
+        "displayName": "Action Blue Light",
+        "canonical": "#60a5fa",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#60a5fa",
+          "#bfdbfe",
+          "#eff6ff"
+        ]
+      },
+      "action-blue-tint": {
+        "role": "primary",
+        "displayName": "Action Blue Tint",
+        "canonical": "#eff6ff",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#60a5fa",
+          "#bfdbfe",
+          "#eff6ff"
+        ]
+      },
+      "gradient-indigo": {
+        "role": "secondary",
+        "displayName": "Signature Indigo",
+        "canonical": "#4338ca",
+        "tonalRamp": [
+          "#1e1b4b",
+          "#312e81",
+          "#3730a3",
+          "#4338ca",
+          "#4f46e5",
+          "#818cf8",
+          "#c7d2fe",
+          "#eef2ff"
+        ]
+      },
+      "gradient-violet": {
+        "role": "secondary",
+        "displayName": "Signature Violet",
+        "canonical": "#7c3aed",
+        "tonalRamp": [
+          "#2e1065",
+          "#4c1d95",
+          "#5b21b6",
+          "#6d28d9",
+          "#7c3aed",
+          "#a78bfa",
+          "#ddd6fe",
+          "#f5f3ff"
+        ]
+      },
+      "gradient-fuchsia": {
+        "role": "secondary",
+        "displayName": "Signature Fuchsia",
+        "canonical": "#c026d3",
+        "tonalRamp": [
+          "#4a044e",
+          "#701a75",
+          "#86198f",
+          "#a21caf",
+          "#d946ef",
+          "#e879f9",
+          "#f5d0fe",
+          "#fdf4ff"
+        ]
+      },
+      "wash-indigo": {
+        "role": "secondary",
+        "displayName": "Indigo Wash",
+        "canonical": "#eef2ff",
+        "tonalRamp": [
+          "#1e1b4b",
+          "#312e81",
+          "#3730a3",
+          "#4338ca",
+          "#4f46e5",
+          "#818cf8",
+          "#c7d2fe",
+          "#eef2ff"
+        ]
+      },
+      "wash-violet": {
+        "role": "secondary",
+        "displayName": "Violet Wash",
+        "canonical": "#ede9fe",
+        "tonalRamp": [
+          "#2e1065",
+          "#4c1d95",
+          "#5b21b6",
+          "#6d28d9",
+          "#7c3aed",
+          "#a78bfa",
+          "#ddd6fe",
+          "#f5f3ff"
+        ]
+      },
+      "ink-heading": {
+        "role": "neutral",
+        "displayName": "Heading Ink",
+        "canonical": "#0f172a",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "ink-body": {
+        "role": "neutral",
+        "displayName": "Body Ink",
+        "canonical": "#475569",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#64748b",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#e2e8f0",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#94a3b8",
+          "#e2e8f0",
+          "#ffffff"
+        ]
+      },
+      "surface-alt": {
+        "role": "neutral",
+        "displayName": "Surface Alt",
+        "canonical": "#f8fafc",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "surface-footer": {
+        "role": "neutral",
+        "displayName": "Footer Surface",
+        "canonical": "#020617",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only; normal-weight italic filled with the Signature Gradient."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles; normal-weight italic in Heading Ink."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles, tab labels, FAQ questions, names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs in Body Ink."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase eyebrows and badges with wide tracking."
+      }
+    },
+    "shadows": [
+      {
+        "name": "cta-glow",
+        "value": "0 10px 15px -3px rgb(37 99 235 / 0.3)",
+        "purpose": "Primary CTA at rest; grows to 0 20px 25px -5px rgb(37 99 235 / 0.4) on hover."
+      },
+      {
+        "name": "media-lift",
+        "value": "0 20px 25px -5px rgb(30 27 75 / 0.1)",
+        "purpose": "Hero gallery tiles."
+      },
+      {
+        "name": "frame-lift",
+        "value": "0 25px 50px -12px rgb(99 102 241 / 0.2)",
+        "purpose": "Demo video frame."
+      },
+      {
+        "name": "photo-card",
+        "value": "0 10px 15px -3px rgb(15 23 42 / 0.1)",
+        "purpose": "Industry photo cards."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-studio",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "All reveal and panel transitions."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity 0→1, translateY 16–28px→0, 0.4–0.8s, once on scroll",
+        "purpose": "Section entrances."
+      },
+      {
+        "name": "ui-transition",
+        "value": "200ms ease-out",
+        "purpose": "Button and chip colour/shadow changes."
+      },
+      {
+        "name": "marquee",
+        "value": "translateX 0→-50%, 20s linear infinite",
+        "purpose": "Brand marquee."
+      },
+      {
+        "name": "gallery",
+        "value": "translateY 0↔-50%, 26s linear infinite",
+        "purpose": "Hero footage columns."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Action Blue pill for the main call to action, with the CTA glow.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/></svg>Book a 30-min call</button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; gap:8px; height:56px; padding:0 32px; border:none; border-radius:9999px; background:#2563eb; color:#fff; font:600 16px/1 Geist, ui-sans-serif, system-ui, sans-serif; box-shadow:0 10px 15px -3px rgb(37 99 235 / 0.3); cursor:pointer; transition:background-color 200ms ease-out, box-shadow 200ms ease-out; } .ds-btn-primary:hover { background:#1d4ed8; box-shadow:0 20px 25px -5px rgb(37 99 235 / 0.4); } .ds-btn-primary:focus-visible { outline:none; box-shadow:0 0 0 3px rgb(37 99 235 / 0.5); } .ds-btn-primary:active { background:#1e40af; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary pill beside the primary CTA.",
+      "html": "<button class=\"ds-btn-outline\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m10 8 6 4-6 4z\"/></svg>See how it works</button>",
+      "css": ".ds-btn-outline { display:inline-flex; align-items:center; gap:8px; height:56px; padding:0 32px; border:1px solid #bfdbfe; border-radius:9999px; background:rgb(255 255 255 / 0.7); color:#1d4ed8; font:600 16px/1 Geist, ui-sans-serif, system-ui, sans-serif; cursor:pointer; transition:background-color 200ms ease-out; } .ds-btn-outline:hover { background:#eff6ff; border-color:#2563eb; } .ds-btn-outline:focus-visible { outline:none; box-shadow:0 0 0 3px rgb(37 99 235 / 0.5); } .ds-btn-outline:active { background:#f8fafc; }"
+    },
+    {
+      "name": "Service Chip",
+      "kind": "chip",
+      "refersTo": "chip-service",
+      "description": "Link chip listing a sub-service; inverts on hover.",
+      "html": "<a class=\"ds-chip\" href=\"#\">Instructional design</a>",
+      "css": ".ds-chip { display:inline-block; padding:8px 16px; border-radius:8px; background:#eff6ff; color:#1d4ed8; font:500 14px/1.4 Geist, ui-sans-serif, system-ui, sans-serif; text-decoration:none; transition:background-color 200ms ease-out, color 200ms ease-out; } .ds-chip:hover { background:#2563eb; color:#fff; } .ds-chip:focus-visible { outline:none; box-shadow:0 0 0 3px rgb(37 99 235 / 0.5); } .ds-chip:active { background:#1d4ed8; color:#fff; }"
+    },
+    {
+      "name": "Tab Card",
+      "kind": "card",
+      "refersTo": "card-tab-active",
+      "description": "Selectable service tab; active state in Action Blue.",
+      "html": "<button class=\"ds-tab ds-tab-active\"><span class=\"ds-tab-label\">Learning development</span><span class=\"ds-tab-icon\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m7 7 10 10M17 7v10H7\"/></svg></span></button><button class=\"ds-tab\"><span class=\"ds-tab-label\">LMS integration</span><span class=\"ds-tab-icon\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></span></button>",
+      "css": ".ds-tab { display:flex; width:100%; max-width:480px; margin-bottom:12px; align-items:center; justify-content:space-between; gap:16px; padding:20px; border:1px solid #e2e8f0; border-radius:16px; background:#fff; text-align:left; cursor:pointer; transition:border-color 200ms ease-out; } .ds-tab:hover { border-color:#cbd5e1; } .ds-tab:focus-visible { outline:none; box-shadow:0 0 0 3px rgb(37 99 235 / 0.5); } .ds-tab-label { color:#1e293b; font:600 20px/1.4 Geist, ui-sans-serif, system-ui, sans-serif; } .ds-tab-icon { display:flex; width:36px; height:36px; align-items:center; justify-content:center; border-radius:9999px; background:#eff6ff; color:#2563eb; } .ds-tab-active { border-color:#2563eb; background:#eff6ff; } .ds-tab-active .ds-tab-label { color:#2563eb; } .ds-tab-active .ds-tab-icon { background:#2563eb; color:#fff; }"
+    },
+    {
+      "name": "FAQ Item",
+      "kind": "card",
+      "refersTo": "card-faq",
+      "description": "Flat bordered accordion card with dark round toggle.",
+      "html": "<div class=\"ds-faq\"><button class=\"ds-faq-q\" aria-expanded=\"true\"><span>How long does it take to build a course?</span><span class=\"ds-faq-toggle\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m18 15-6-6-6 6\"/></svg></span></button><p class=\"ds-faq-a\">Most courses take three to six weeks depending on length and complexity.</p></div>",
+      "css": ".ds-faq { max-width:560px; border:1px solid #e2e8f0; border-radius:16px; background:#fff; } .ds-faq-q { display:flex; width:100%; align-items:center; justify-content:space-between; gap:16px; padding:24px; border:none; background:none; color:#0f172a; font:600 18px/1.4 Geist, ui-sans-serif, system-ui, sans-serif; text-align:left; cursor:pointer; } .ds-faq-q:focus-visible { outline:none; box-shadow:inset 0 0 0 3px rgb(37 99 235 / 0.5); border-radius:16px; } .ds-faq-toggle { display:flex; flex-shrink:0; width:36px; height:36px; align-items:center; justify-content:center; border-radius:9999px; background:#2563eb; color:#fff; } .ds-faq-q:active .ds-faq-toggle { background:#1d4ed8; } .ds-faq-a { margin:0; padding:0 24px 24px; color:#475569; font:400 14px/1.7 Geist, ui-sans-serif, system-ui, sans-serif; }"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Circular carousel control that inverts on hover.",
+      "html": "<button class=\"ds-icon-btn\" aria-label=\"Next\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg></button>",
+      "css": ".ds-icon-btn { display:flex; width:56px; height:56px; align-items:center; justify-content:center; border:1px solid #bfdbfe; border-radius:9999px; background:#fff; color:#1d4ed8; cursor:pointer; transition:background-color 200ms ease-out, color 200ms ease-out, border-color 200ms ease-out; } .ds-icon-btn:hover { border-color:#2563eb; background:#eff6ff; } .ds-icon-btn:focus-visible { outline:none; box-shadow:0 0 0 3px rgb(37 99 235 / 0.5); } .ds-icon-btn:active { background:#dbeafe; } .ds-icon-btn:disabled { opacity:0.4; pointer-events:none; }"
+    },
+    {
+      "name": "Industry Photo Card",
+      "kind": "custom",
+      "refersTo": "card-faq",
+      "description": "Signature 4:5 photo card with scrim, gradient-stroked icon, title and blurb.",
+      "html": "<div class=\"ds-photo-card\"><div class=\"ds-photo-scrim\"></div><div class=\"ds-photo-body\"><svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"url(#dsIconGrad)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><defs><linearGradient id=\"dsIconGrad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#8b5cf6\"/><stop offset=\"100%\" stop-color=\"#3b82f6\"/></linearGradient></defs><path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/></svg><h3 class=\"ds-photo-title\">Healthcare</h3><p class=\"ds-photo-blurb\">Compliance, clinical education, and system rollouts built for accuracy.</p></div></div>",
+      "css": ".ds-photo-card { position:relative; width:300px; aspect-ratio:4/5; overflow:hidden; border-radius:16px; background:linear-gradient(135deg, #334155, #1e293b); box-shadow:0 10px 15px -3px rgb(15 23 42 / 0.1); } .ds-photo-scrim { position:absolute; inset:0; background:linear-gradient(to top, rgb(2 6 23 / 0.95), rgb(2 6 23 / 0.55), rgb(2 6 23 / 0.2)); } .ds-photo-body { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; padding:24px; } .ds-photo-body svg { margin-bottom:16px; } .ds-photo-title { margin:0; color:#fff; font:600 20px/1.4 Geist, ui-sans-serif, system-ui, sans-serif; } .ds-photo-blurb { margin:8px 0 0; color:rgb(255 255 255 / 0.7); font:400 14px/1.7 Geist, ui-sans-serif, system-ui, sans-serif; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Studio Reel",
+    "overview": "eLearnify360 presents itself the way a production studio presents its reel: the work plays first and the frame stays quiet. Real course footage, demos and photographs of the industries served carry the persuasion. The chrome around them is light, open and calm: white and near-white surfaces, thin slate lines, generous space. One confident italic voice in the headings says this is a studio with taste, not a template.\n\nColour does two strictly separate jobs. A single clear blue marks everything a visitor can act on. An indigo-to-violet-to-fuchsia gradient is the studio's signature, kept to display type, soft background washes and the occasional accent mark. Depth is earned: surfaces are flat by default, and only hero media and the primary call to action lift off the page.\n\nRejected directions (confirmed): dark-gradient section backgrounds (every section stays light, with gradients as accents only), and gradient-filled buttons.",
+    "keyCharacteristics": [
+      "Light surfaces throughout; the footer is the only dark band.",
+      "Large, normal-weight italic headings with tight tracking.",
+      "Blue for action, gradient for identity, never swapped.",
+      "Flat cards with 1px slate borders; tinted shadows only on hero media and the primary CTA.",
+      "Pill-shaped buttons, softly rounded cards, real footage in motion."
+    ],
+    "rules": [
+      {
+        "name": "The Blue Acts Rule",
+        "body": "If it is clickable or selected, it is Action Blue (or neutral). The gradient never fills a button, link or control.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light Sections Rule",
+        "body": "Section backgrounds are Surface, Surface Alt or the white→indigo→violet wash. No dark or saturated section fills above the footer.",
+        "section": "colors"
+      },
+      {
+        "name": "The Earned Lift Rule",
+        "body": "Cards, tabs, chips and FAQ items are flat with a 1px Line border. Only hero media, the demo frame, photo cards and the primary CTA cast a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use Action Blue (#2563eb) for every link, button fill and selected state, and Action Blue Deep (#1d4ed8) for its hover.",
+      "Do keep sections on Surface (#ffffff), Surface Alt (#f8fafc) or the white→Indigo Wash→Violet Wash gradient.",
+      "Do set section titles in normal-weight italic at 3rem (2.25rem on mobile) with -0.025em tracking.",
+      "Do let real footage, demos and photographs lead each section; the chrome stays quiet around them.",
+      "Do put the 1440px max width and the 24px/32px side padding on the same element.",
+      "Do reveal sections once on scroll with a 16–28px rise, a 0.4–0.8s duration and the [0.22, 1, 0.36, 1] ease, and honour reduced motion."
+    ],
+    "donts": [
+      "Don't use slate or gray fills, borders or hovers on buttons, chips or controls: every interactive element is Action Blue (solid for primary and selected, outline or tint for everything else).",
+      "Don't fill buttons, links or controls with the Signature Gradient.",
+      "Don't use dark or saturated section backgrounds above the footer.",
+      "Don't add shadows to cards, chips, tabs or FAQ items; use the 1px Line (#e2e8f0) border.",
+      "Don't emphasise more than one word per headline with gradient text, and keep gradient display text to the hero.",
+      "Don't put eyebrow labels or badges above headings, and don't add a second header CTA: the discovery call is the one conversion.",
+      "Don't show the I-beam cursor or text selection outside form fields (global user-select: none is a deliberate choice)."
+    ]
+  }
+}

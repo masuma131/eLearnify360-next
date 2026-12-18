@@ -1,0 +1,33 @@
+{
+  "hook": {
+    "enabled": true,
+    "limits": {
+      "maxFindings": 5,
+      "maxChars": 8000
+    }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/app/(client)/page.tsx"
+        ],
+        "createdAt": "2026-12-18T00:41:24.356Z",
+        "reason": "User confirmed: DESIGN.md Blue Acts rule reserves the signature gradient for the hero display headline"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/app/(client)/HomePage.tsx"
+        ],
+        "createdAt": "2026-12-18T01:30:55.763Z",
+        "reason": "User confirmed: DESIGN.md Blue Acts rule reserves the signature gradient for the hero display headline"
+      }
+    ]
+  }
+}

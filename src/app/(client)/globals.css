@@ -10,20 +10,33 @@
     --card-foreground: 222.2 84% 4.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --primary: 221.2 83.2% 53.3%; /* = --brand: shadcn primary is the action blue */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 213.8 100% 96.9%; /* = --brand-tint */
+    --secondary-foreground: 224.3 76.3% 48%; /* = --brand-hover */
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 213.8 100% 96.9%; /* = --brand-tint: hover fill for outline/ghost */
+    --accent-foreground: 224.3 76.3% 48%; /* = --brand-hover */
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --ring: 221.2 83.2% 53.3%; /* focus rings in action blue */
     --radius: 0.5rem;
+
+    /* eLearnify360 brand palette */
+    --brand: #2563eb; /* blue-600 — primary accent */
+    --brand-hover: #1d4ed8; /* blue-700 — accent hover */
+    --brand-accent: #60a5fa; /* blue-400 — accent on dark surfaces */
+    --brand-tint: #eff6ff; /* blue-50 — selected / hovered fill behind blue */
+
+    /* Signature gradient (decoration only: display type, washes, accent marks) */
+    --signature-indigo: #4338ca; /* indigo-700 */
+    --signature-violet: #7c3aed; /* violet-600 */
+    --signature-fuchsia: #c026d3; /* fuchsia-600 — ≥3:1 on the washes */
+    --wash-indigo: #eef2ff; /* indigo-50 */
+    --wash-violet: #ede9fe; /* violet-100 */
   }
 }
 
@@ -33,6 +46,17 @@
   }
   body {
     @apply bg-background text-foreground;
+    cursor: default;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  /* Keep text editable/selectable inside form fields */
+  input,
+  textarea,
+  [contenteditable="true"] {
+    cursor: text;
+    -webkit-user-select: text;
+    user-select: text;
   }
 }
 
@@ -52,5 +76,37 @@
 
   .animate-scroll:hover {
     animation-play-state: paused;
+  }
+
+  /* Reduced motion: loops stop; layouts switch to static fallbacks in markup */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-scroll,
+    .animate-caret {
+      animation: none;
+    }
+  }
+
+  /* Hide scrollbar while keeping scroll functionality */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Blinking caret for the typewriter effect */
+  @keyframes caret-blink {
+    0%,
+    50% {
+      opacity: 1;
+    }
+    50.01%,
+    100% {
+      opacity: 0;
+    }
+  }
+  .animate-caret {
+    animation: caret-blink 1s infinite;
   }
 }
