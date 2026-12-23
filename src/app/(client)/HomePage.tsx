@@ -428,7 +428,7 @@ function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-white via-wash-indigo to-wash-violet">
       {/* Square grid background (kept from previous design) */}
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(45,27,105,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(45,27,105,0.06)_1px,transparent_1px)] bg-[size:44px_44px] opacity-60" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--grid-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--grid-line)_1px,transparent_1px)] bg-[size:44px_44px] opacity-60" />
 
       {/* Infinite scrolling gallery — right half, desktop only. Server-rendered
           so it arrives with the headline, and fades in on the same beat. */}
@@ -457,7 +457,7 @@ function HeroSection() {
           type="button"
           onClick={() => setPlayChoice(!playing)}
           aria-label={playing ? 'Pause course reel' : 'Play course reel'}
-          className="pointer-events-auto absolute bottom-6 right-8 z-10 inline-flex h-9 items-center gap-2 rounded-full border border-slate-200 bg-white/85 px-3.5 text-xs font-semibold text-slate-700 shadow-sm backdrop-blur transition-colors duration-150 hover:bg-white hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+          className="pointer-events-auto absolute bottom-6 right-8 z-10 inline-flex h-9 items-center gap-2 rounded-full border border-slate-200 bg-white/85 px-3.5 text-xs font-semibold text-slate-700 shadow-sm backdrop-blur transition-colors duration-150 hover:bg-white hover:text-brand-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
         >
           {playing ? (
             <Pause className="h-3.5 w-3.5 fill-current" />
@@ -473,12 +473,15 @@ function HeroSection() {
         <div className="max-w-xl py-16 lg:max-w-2xl">
           <h1
             style={{ animationDelay: '50ms' }}
-            className="animate-rise text-balance text-6xl font-normal italic leading-[0.98] tracking-tight motion-reduce:animate-none sm:text-7xl lg:text-8xl"
+            className="font-display animate-rise text-balance text-6xl leading-[0.98] motion-reduce:animate-none sm:text-7xl lg:text-8xl"
           >
-            <span className="bg-gradient-to-br from-signature-indigo via-signature-violet to-signature-fuchsia bg-clip-text text-transparent">
+            <span className="hero-headline">
               Your course
               <br />
-              on <TypewriterWord word="demand" />
+              on{' '}
+              <span className="hero-mark">
+                <TypewriterWord word="demand" />
+              </span>
             </span>
             <span className="sr-only"> — custom eLearning courses</span>
           </h1>
@@ -502,7 +505,7 @@ function HeroSection() {
             <Button
               asChild
               size="lg"
-              className="shadow-brand/30 hover:shadow-brand/40 h-14 rounded-full bg-brand px-8 text-base font-semibold text-white shadow-lg hover:bg-brand-hover hover:shadow-xl"
+              className="h-14 rounded-full bg-brand px-8 text-base font-semibold text-brand-ink shadow-lg shadow-brand/30 hover:bg-brand-hover hover:shadow-xl hover:shadow-brand/40"
             >
               <a
                 href="https://calendly.com/elearnify360/30min"
@@ -583,13 +586,13 @@ function WhatWeDo() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.7, ease }}
-            className="text-balance text-4xl font-normal italic tracking-tight text-slate-900 sm:text-5xl"
+            className="font-display text-balance text-4xl text-slate-900 sm:text-5xl"
           >
             What we do
           </motion.h2>
           <Link
             href="/about"
-            className="mt-3 hidden shrink-0 items-center gap-1 text-sm font-medium text-brand transition-colors hover:text-brand-hover hover:underline sm:inline-flex"
+            className="mt-3 hidden shrink-0 items-center gap-1 text-sm font-medium text-brand-text transition-colors hover:text-brand-text-hover hover:underline sm:inline-flex"
           >
             More about us <ArrowUpRight className="h-4 w-4" />
           </Link>
@@ -607,13 +610,13 @@ function WhatWeDo() {
                   onClick={() => setActive(index)}
                   className={`group flex w-full items-center justify-between gap-4 rounded-2xl border px-5 py-5 text-left transition-colors duration-200 ${
                     isActive
-                      ? 'shadow-brand/10 border-brand bg-brand-tint shadow-sm'
+                      ? 'border-brand bg-brand-tint shadow-sm shadow-brand/10'
                       : 'border-slate-200 bg-white hover:border-slate-300'
                   }`}
                 >
                   <span
                     className={`text-lg font-semibold sm:text-xl ${
-                      isActive ? 'text-brand' : 'text-slate-800'
+                      isActive ? 'text-brand-text' : 'text-slate-800'
                     }`}
                   >
                     {tab.title}
@@ -621,8 +624,8 @@ function WhatWeDo() {
                   <span
                     className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full transition-colors ${
                       isActive
-                        ? 'bg-brand text-white'
-                        : 'bg-brand-tint text-brand'
+                        ? 'bg-brand text-brand-ink'
+                        : 'bg-brand-tint text-brand-text'
                     }`}
                   >
                     {isActive ? (
@@ -643,7 +646,7 @@ function WhatWeDo() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease }}
           >
-            <h3 className="text-balance text-2xl font-medium italic leading-snug text-slate-800 sm:text-3xl lg:text-4xl">
+            <h3 className="font-display-sub text-balance text-2xl leading-snug text-slate-800 sm:text-3xl lg:text-4xl">
               {item.heading}
             </h3>
             <p className="mt-6 max-w-xl text-pretty text-base leading-7 text-slate-600 sm:text-lg">
@@ -655,7 +658,7 @@ function WhatWeDo() {
                 <Link
                   key={service.label}
                   href={service.href}
-                  className="rounded-lg bg-brand-tint px-4 py-2 text-sm font-medium text-brand-hover transition-colors hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                  className="rounded-lg bg-brand-tint px-4 py-2 text-sm font-medium text-brand-text-hover transition-colors hover:bg-brand hover:text-brand-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
                 >
                   {service.label}
                 </Link>
@@ -740,11 +743,8 @@ function Industries() {
       <svg aria-hidden width="0" height="0" className="absolute">
         <defs>
           <linearGradient id="industryIconGradient" x1="0" y1="0" x2="1" y2="1">
-            <stop
-              offset="0%"
-              style={{ stopColor: 'var(--signature-violet)' }}
-            />
-            <stop offset="100%" style={{ stopColor: 'var(--brand-accent)' }} />
+            <stop offset="0%" style={{ stopColor: 'var(--icon-from)' }} />
+            <stop offset="100%" style={{ stopColor: 'var(--icon-to)' }} />
           </linearGradient>
         </defs>
       </svg>
@@ -755,7 +755,7 @@ function Industries() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.6, ease }}
-          className="max-w-3xl text-balance text-4xl font-normal italic tracking-tight text-slate-900 sm:text-5xl"
+          className="font-display max-w-3xl text-balance text-4xl text-slate-900 sm:text-5xl"
         >
           Built for the industries where training has to be right.
         </motion.h2>
@@ -820,7 +820,7 @@ function Industries() {
           type="button"
           aria-label="Scroll industries left"
           onClick={() => nudge(-1)}
-          className="absolute left-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-blue-200 bg-white text-brand-hover shadow-lg transition-colors hover:border-brand hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+          className="absolute left-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-brand-line bg-white text-brand-text-hover shadow-lg transition-colors hover:border-brand hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -828,7 +828,7 @@ function Industries() {
           type="button"
           aria-label="Scroll industries right"
           onClick={() => nudge(1)}
-          className="absolute right-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-blue-200 bg-white text-brand-hover shadow-lg transition-colors hover:border-brand hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+          className="absolute right-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-brand-line bg-white text-brand-text-hover shadow-lg transition-colors hover:border-brand hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
@@ -856,7 +856,7 @@ function TestimonialsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.6, ease }}
-            className="text-balance text-4xl font-normal italic tracking-tight text-slate-900 sm:text-5xl"
+            className="font-display text-balance text-4xl text-slate-900 sm:text-5xl"
           >
             Testimonials
           </motion.h2>
@@ -867,7 +867,7 @@ function TestimonialsSection() {
               aria-label="Previous testimonial"
               onClick={() => setIndex((i) => Math.max(0, i - 1))}
               disabled={index === 0}
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-blue-200 bg-white text-brand-hover transition-colors hover:border-brand hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-40 sm:h-14 sm:w-14"
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-brand-line bg-white text-brand-text-hover transition-colors hover:border-brand hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-40 sm:h-14 sm:w-14"
             >
               <ArrowLeft className="h-5 w-5" />
             </button>
@@ -876,7 +876,7 @@ function TestimonialsSection() {
               aria-label="Next testimonial"
               onClick={() => setIndex((i) => Math.min(total - 1, i + 1))}
               disabled={index === total - 1}
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-blue-200 bg-white text-brand-hover transition-colors hover:border-brand hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-40 sm:h-14 sm:w-14"
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-brand-line bg-white text-brand-text-hover transition-colors hover:border-brand hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-40 sm:h-14 sm:w-14"
             >
               <ArrowRight className="h-5 w-5" />
             </button>
@@ -898,7 +898,9 @@ function TestimonialsSection() {
                 <p className="text-lg font-semibold text-slate-900">
                   {active.name}
                 </p>
-                <p className="text-sm font-medium text-brand">{active.org}</p>
+                <p className="text-sm font-medium text-brand-text">
+                  {active.org}
+                </p>
               </div>
             </div>
 
@@ -941,7 +943,7 @@ function FaqSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.6, ease }}
-          className="text-balance text-4xl font-normal italic tracking-tight text-slate-900 sm:text-5xl"
+          className="font-display text-balance text-4xl text-slate-900 sm:text-5xl"
         >
           Frequently asked questions
         </motion.h2>
@@ -970,8 +972,8 @@ function FaqSection() {
                       <span
                         className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full transition-colors duration-200 ${
                           isOpen
-                            ? 'bg-brand text-white'
-                            : 'bg-brand-tint text-brand'
+                            ? 'bg-brand text-brand-ink'
+                            : 'bg-brand-tint text-brand-text'
                         }`}
                       >
                         <ChevronDown
@@ -1033,7 +1035,7 @@ function CaseStudies() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.6, ease }}
-            className="text-balance text-4xl font-normal italic tracking-tight text-slate-900 sm:text-5xl"
+            className="font-display text-balance text-4xl text-slate-900 sm:text-5xl"
           >
             Case studies
           </motion.h2>
@@ -1087,12 +1089,12 @@ function CaseStudies() {
                 </div>
 
                 <div>
-                  <h3 className="text-balance text-2xl font-normal leading-tight text-slate-900 transition-colors duration-300 ease-out group-hover:text-brand-hover sm:text-3xl">
+                  <h3 className="font-title text-balance text-2xl leading-tight text-slate-900 sm:text-3xl">
                     {study.title}
                   </h3>
                   <Link
                     href={study.href}
-                    className="relative z-10 mt-4 inline-block text-sm font-medium text-brand hover:underline"
+                    className="relative z-10 mt-4 inline-block text-sm font-medium text-brand-text hover:underline"
                   >
                     {study.category}
                   </Link>
@@ -1186,7 +1188,7 @@ function DemoSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.7, ease }}
-          className="mx-auto max-w-4xl text-3xl font-normal italic leading-[1.15] tracking-tight text-slate-900 sm:text-4xl lg:text-5xl"
+          className="font-display mx-auto max-w-4xl text-3xl leading-[1.15] text-slate-900 sm:text-4xl lg:text-5xl"
         >
           The best learning happens when strategy and production stay connected.
         </motion.h2>
@@ -1199,7 +1201,7 @@ function DemoSection() {
         transition={{ duration: 0.8, ease }}
         className="relative mx-auto mt-14 max-w-5xl"
       >
-        <div className="rounded-[1.75rem] bg-gradient-to-br from-white/80 via-indigo-100/70 to-violet-200/60 p-2 shadow-2xl shadow-indigo-500/20 ring-1 ring-white/60">
+        <div className="rounded-[1.75rem] bg-gradient-to-br from-white/80 via-frame-mid/70 to-frame-end/60 p-2 shadow-2xl shadow-frame-glow/20 ring-1 ring-white/60">
           <div className="relative aspect-video overflow-hidden rounded-3xl bg-slate-900">
             {playing ? (
               <video
@@ -1241,7 +1243,7 @@ function DemoSection() {
 
                 {/* Center play button */}
                 <span className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-xl ring-8 ring-white/25 transition-transform duration-300 group-hover:scale-110 sm:h-24 sm:w-24">
-                  <Play className="ml-1 h-8 w-8 fill-brand text-brand" />
+                  <Play className="ml-1 h-8 w-8 fill-brand-text text-brand-text" />
                 </span>
               </button>
             )}

@@ -1,7 +1,7 @@
 import { Resend } from 'resend'
 import { NextResponse } from 'next/server'
 
-// Escape HTML special characters to prevent XSS
+// Escape HTML special characters to prevent XSS in the notification email
 function escapeHtml(text: string | undefined | null): string {
   if (!text) return 'N/A'
   return text
@@ -12,62 +12,79 @@ function escapeHtml(text: string | undefined | null): string {
     .replace(/'/g, '&#039;')
 }
 
+const clean = (value: unknown, max: number) =>
+  typeof value === 'string' ? value.trim().slice(0, max) : ''
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
 export async function POST(request: Request) {
   try {
     const contactEmail = process.env.CONTACT_EMAIL
     if (!contactEmail) {
       console.error('CONTACT_EMAIL environment variable is not set')
-      return NextResponse.json({ error: 'Server configuration error' }, { status: 500 })
+      return NextResponse.json(
+        { error: 'Server configuration error' },
+        { status: 500 }
+      )
+    }
+
+    const body = await request.json().catch(() => null)
+    if (!body || typeof body !== 'object') {
+      return NextResponse.json({ error: 'Invalid request' }, { status: 400 })
+    }
+
+    // Honeypot: bots fill the hidden "website" field. Pretend success, send nothing.
+    if (clean(body.website, 200)) {
+      return NextResponse.json({ success: true })
+    }
+
+    // Accept the current form ({ name }) and the older one ({ firstName, lastName }).
+    const name =
+      clean(body.name, 120) ||
+      [clean(body.firstName, 60), clean(body.lastName, 60)]
+        .filter(Boolean)
+        .join(' ')
+    const email = clean(body.email, 200)
+    const company = clean(body.company, 160)
+    const interest = clean(body.interest, 200)
+    const timeline = clean(body.timeline, 60)
+    const message = clean(body.message, 5000)
+
+    if (!name || !EMAIL_RE.test(email) || !message) {
+      return NextResponse.json(
+        { error: 'Name, a valid email and a message are required' },
+        { status: 400 }
+      )
     }
 
     const resend = new Resend(process.env.RESEND_API_KEY)
-    const body = await request.json()
-    const { firstName, lastName, email, company, jobTitle, phone, companySize, interest, message } = body
-
-    // Sanitize all user inputs
-    const safeFirstName = escapeHtml(firstName)
-    const safeLastName = escapeHtml(lastName)
-    const safeEmail = escapeHtml(email)
-    const safeCompany = escapeHtml(company)
-    const safeJobTitle = escapeHtml(jobTitle)
-    const safePhone = escapeHtml(phone)
-    const safeCompanySize = escapeHtml(companySize)
-    const safeInterest = escapeHtml(interest)
-    const safeMessage = escapeHtml(message)
-
     const { data, error } = await resend.emails.send({
       from: 'onboarding@resend.dev',
       to: contactEmail,
-      subject: `New Contact Form: ${safeInterest}`,
+      subject: `New brief: ${interest || 'General enquiry'} (${name})`,
       replyTo: email,
       html: `
-        <h2>New Contact Form Submission</h2>
-        <p><strong>Name:</strong> ${safeFirstName} ${safeLastName}</p>
-        <p><strong>Email:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></p>
-        <p><strong>Company:</strong> ${safeCompany}</p>
-        <p><strong>Job Title:</strong> ${safeJobTitle}</p>
-        <p><strong>Phone:</strong> ${safePhone}</p>
-        <p><strong>Company Size:</strong> ${safeCompanySize}</p>
-        <p><strong>Interest:</strong> ${safeInterest}</p>
-        <p><strong>Message:</strong></p>
-        <p>${safeMessage}</p>
+        <h2>New brief from the contact page</h2>
+        <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+        <p><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
+        <p><strong>Company:</strong> ${escapeHtml(company)}</p>
+        <p><strong>Needs:</strong> ${escapeHtml(interest)}</p>
+        <p><strong>Timeline:</strong> ${escapeHtml(timeline)}</p>
+        <p><strong>About the project:</strong></p>
+        <p style="white-space:pre-wrap">${escapeHtml(message)}</p>
         <hr />
-        <p><small>Submitted from eLearnify360 Contact Form</small></p>
-      `
+        <p><small>Submitted from the eLearnify360 contact form</small></p>
+      `,
     })
 
     if (error) {
       console.error('Resend error:', error)
-      return NextResponse.json({ error: error.message || 'Email send failed' }, { status: 400 })
+      return NextResponse.json({ error: 'Email send failed' }, { status: 502 })
     }
 
-    console.log('Email sent successfully:', data)
-    return NextResponse.json({ success: true, data })
-    
+    return NextResponse.json({ success: true, id: data?.id })
   } catch (error) {
     console.error('Server error:', error)
-    return NextResponse.json({ 
-      error: error instanceof Error ? error.message : 'Failed to send email' 
-    }, { status: 500 })
+    return NextResponse.json({ error: 'Failed to send email' }, { status: 500 })
   }
 }

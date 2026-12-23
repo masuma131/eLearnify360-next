@@ -351,7 +351,7 @@ const categoryConfig: Record<
 > = {
   Storyline: {
     label: "Storyline 360",
-    activeClass: "bg-brand border-brand text-white shadow-lg shadow-brand/20",
+    activeClass: "bg-brand border-brand text-brand-ink shadow-lg shadow-brand/20",
     borderClass: "border-blue-600",
     iconBg: "bg-blue-100 text-blue-600",
     icon: Monitor,
@@ -359,7 +359,7 @@ const categoryConfig: Record<
   },
   Rise: {
     label: "Rise 360",
-    activeClass: "bg-brand border-brand text-white shadow-lg shadow-brand/20",
+    activeClass: "bg-brand border-brand text-brand-ink shadow-lg shadow-brand/20",
     borderClass: "border-teal-600",
     iconBg: "bg-teal-100 text-teal-600",
     icon: Layout,
@@ -367,7 +367,7 @@ const categoryConfig: Record<
   },
   Other: {
     label: "Other Tools",
-    activeClass: "bg-brand border-brand text-white shadow-lg shadow-brand/20",
+    activeClass: "bg-brand border-brand text-brand-ink shadow-lg shadow-brand/20",
     borderClass: "border-orange-500",
     iconBg: "bg-orange-100 text-orange-600",
     icon: Package,
@@ -375,7 +375,7 @@ const categoryConfig: Record<
   },
   Storyboard: {
     label: "Storyboard",
-    activeClass: "bg-brand border-brand text-white shadow-lg shadow-brand/20",
+    activeClass: "bg-brand border-brand text-brand-ink shadow-lg shadow-brand/20",
     borderClass: "border-violet-600",
     iconBg: "bg-violet-100 text-violet-600",
     icon: FileText,
@@ -384,7 +384,7 @@ const categoryConfig: Record<
 }
 
 const cardBadgeClass: Record<Exclude<Category, "All">, string> = {
-  Storyline: "bg-blue-100 text-blue-700 border-blue-200",
+  Storyline: "bg-blue-100 text-blue-700 border-brand-line",
   Rise: "bg-teal-100 text-teal-700 border-teal-200",
   Storyboard: "bg-violet-100 text-violet-700 border-violet-200",
   Other: "bg-orange-100 text-orange-700 border-orange-200",
@@ -489,7 +489,7 @@ function PortfolioSection() {
               const isActive = active === cat
               const activeClass =
                 cat === "All"
-                  ? "bg-brand border-brand text-white shadow-lg shadow-brand/20"
+                  ? "bg-brand border-brand text-brand-ink shadow-lg shadow-brand/20"
                   : categoryConfig[cat].activeClass
               const count =
                 cat === "All"
@@ -506,14 +506,14 @@ function PortfolioSection() {
                   className={`flex items-center gap-2 rounded-full border-2 px-6 py-2.5 text-sm font-semibold transition-[background-color,border-color,color,box-shadow] duration-200 ease-out ${
                     isActive
                       ? activeClass
-                      : "bg-white border-blue-200 text-brand-hover hover:border-brand hover:bg-brand-tint"
+                      : "bg-white border-brand-line text-brand-text-hover hover:border-brand hover:bg-brand-tint"
                   }`}
                 >
                   {Icon && <Icon className="h-4 w-4" />}
                   {label}
                   <span
                     className={`rounded-full px-2 py-0.5 text-xs ${
-                      isActive ? "bg-white/20" : "bg-brand-tint text-brand"
+                      isActive ? "bg-white/20" : "bg-brand-tint text-brand-text"
                     }`}
                   >
                     {count}
@@ -587,7 +587,7 @@ function PortfolioCard({
 function CardInner({ item }: { item: (typeof portfolioItems)[number] }) {
   const Icon = item.icon
   return (
-    <Card className="group overflow-hidden border hover:border-blue-200 hover:shadow-xl transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 transform-gpu h-full flex flex-col p-0 gap-0">
+    <Card className="group overflow-hidden border hover:border-brand-line hover:shadow-xl transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 transform-gpu h-full flex flex-col p-0 gap-0">
       {/* Thumbnail */}
       <div className={`relative h-56 bg-gradient-to-br ${item.gradient} overflow-hidden`}>
         {"image" in item ? (

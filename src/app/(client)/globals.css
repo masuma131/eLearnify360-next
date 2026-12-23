@@ -25,24 +25,109 @@
     --ring: 221.2 83.2% 53.3%; /* focus rings in action blue */
     --radius: 0.5rem;
 
-    /* eLearnify360 brand palette */
-    --brand: #2563eb; /* blue-600 — primary accent */
-    --brand-hover: #1d4ed8; /* blue-700 — accent hover */
-    --brand-accent: #60a5fa; /* blue-400 — accent on dark surfaces */
-    --brand-tint: #eff6ff; /* blue-50 — selected / hovered fill behind blue */
+    /* ─── THEME: original ("Studio Reel") ──────────────────────────────
+       Every brand colour is a role. Themes swap the values, never the
+       markup. Brand roles are RGB channels so Tailwind opacity works
+       (e.g. shadow-brand/30). */
+    --brand: 37 99 235; /* fill: primary buttons, selected states (blue-600) */
+    --brand-hover: 29 78 216; /* fill hover (blue-700) */
+    --brand-ink: 255 255 255; /* text/icons sitting ON a brand fill */
+    --brand-text: 37 99 235; /* brand-coloured text on light surfaces */
+    --brand-text-hover: 29 78 216; /* links, secondary button text */
+    --brand-tint: 239 246 255; /* light fill: hover, chips, inactive icons */
+    --brand-line: 191 219 254; /* outline-button borders (blue-200) */
+    --brand-accent: 96 165 250; /* brand colour on the dark footer */
+    --focus: 37 99 235; /* focus rings (must be ≥3:1 on white) */
 
-    /* Signature gradient (decoration only: display type, washes, accent marks) */
+    /* Signature gradient (decoration only: display type, washes, accents) */
     --signature-indigo: #4338ca; /* indigo-700 */
     --signature-violet: #7c3aed; /* violet-600 */
     --signature-fuchsia: #c026d3; /* fuchsia-600 — ≥3:1 on the washes */
     --wash-indigo: #eef2ff; /* indigo-50 */
     --wash-violet: #ede9fe; /* violet-100 */
+    --grid-line: rgba(45, 27, 105, 0.06); /* hero blueprint grid */
+    --frame-mid: 224 231 255; /* demo video frame gradient (indigo-100) */
+    --frame-end: 221 214 254; /* (violet-200) */
+    --frame-glow: 99 102 241; /* demo frame shadow tint (indigo-500) */
+    --icon-from: #7c3aed; /* industry icon gradient, on dark photos */
+    --icon-to: #60a5fa;
+
+    /* Body type */
+    --body-family: var(--font-geist-sans);
+
+    /* Display type: family, posture, weight, tracking */
+    --display-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    --display-style: italic;
+    --display-weight: 400;
+    --display-sub-weight: 500;
+    --display-tracking: -0.025em;
+    --title-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    --title-weight: 400;
   }
+
+  /* ─── THEME: bright ("Indigo Highlighter") ───────────────────────────
+     The default look. Indigo replaces all blue; Schibsted Grotesk for
+     headings and body;
+     a light indigo highlighter stroke in the hero. NEXT_PUBLIC_THEME=original
+     (or ?theme=original in development) switches back to Studio Reel.
+     (An earlier lime variant used #C6F432 fills with #0B1026 ink.) */
+  [data-theme="bright"] {
+    --primary: 243.4 75.4% 58.6%; /* indigo-600 for shadcn default buttons */
+    --primary-foreground: 0 0% 100%;
+    --ring: 243.4 75.4% 58.6%;
+    --secondary: 226.5 100% 96.7%; /* indigo-50 */
+    --secondary-foreground: 243.7 54.5% 41.4%; /* indigo-700 */
+    --accent: 226.5 100% 96.7%;
+    --accent-foreground: 243.7 54.5% 41.4%;
+
+    --brand: 79 70 229; /* #4F46E5 indigo-600 (white text 6.3:1) */
+    --brand-hover: 67 56 202; /* #4338CA indigo-700 (7.9:1) */
+    --brand-ink: 255 255 255;
+    --brand-text: 79 70 229; /* 6.3:1 on white, 5.3:1 on the washes */
+    --brand-text-hover: 67 56 202;
+    --brand-tint: 238 242 255; /* #EEF2FF indigo-50 */
+    --brand-line: 199 210 254; /* #C7D2FE indigo-200 */
+    --brand-accent: 165 180 252; /* #A5B4FC indigo-300 on the footer (10:1) */
+    --focus: 79 70 229;
+
+    --headline-ink: #1e1b4b; /* indigo-950 solid hero headline */
+    --mark: #c7d2fe; /* indigo-200 highlighter (10.7:1 under the ink) */
+
+    --signature-indigo: #312e81;
+    --signature-violet: #4338ca;
+    --signature-fuchsia: #6d28d9;
+    --wash-indigo: #eef2ff;
+    --wash-violet: #ede9fe;
+    --grid-line: rgba(49, 46, 129, 0.06);
+    --frame-mid: 224 231 255;
+    --frame-end: 221 214 254;
+    --frame-glow: 79 70 229;
+    --icon-from: #a5b4fc;
+    --icon-to: #c4b5fd;
+
+    --body-family: var(--font-schibsted); /* one family: weight carries hierarchy */
+    --display-family: var(--font-schibsted), var(--font-geist-sans), ui-sans-serif, sans-serif;
+    --display-style: normal;
+    --display-weight: 700;
+    --display-sub-weight: 600;
+    --display-tracking: -0.035em;
+    --title-family: var(--font-schibsted), var(--font-geist-sans), ui-sans-serif, sans-serif;
+    --title-weight: 600;
+  }
+
 }
 
 @layer base {
   * {
     @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
   body {
     @apply bg-background text-foreground;
@@ -82,6 +167,60 @@
   @media (prefers-reduced-motion: reduce) {
     .animate-scroll,
     .animate-caret {
+      animation: none;
+    }
+  }
+
+  /* Theme-driven display type (see --display-* tokens) */
+  .font-display {
+    font-family: var(--display-family);
+    font-style: var(--display-style);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+  }
+  .font-display-sub {
+    font-family: var(--display-family);
+    font-style: var(--display-style);
+    font-weight: var(--display-sub-weight);
+  }
+  .font-title {
+    font-family: var(--title-family);
+    font-weight: var(--title-weight);
+  }
+
+  /* Hero headline: signature gradient (original) or solid ink (bright) */
+  .hero-headline {
+    background-image: linear-gradient(
+      to bottom right,
+      var(--signature-indigo),
+      var(--signature-violet),
+      var(--signature-fuchsia)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  [data-theme="bright"] .hero-headline {
+    background-image: none;
+    color: var(--headline-ink);
+  }
+  /* Highlighter stroke behind the key word (bright theme only) */
+  [data-theme="bright"] .hero-mark {
+    background-image: linear-gradient(var(--mark), var(--mark));
+    background-repeat: no-repeat;
+    background-position: 0 86%;
+    background-size: 100% 0.38em;
+    padding-inline: 0.06em;
+    margin-inline: -0.06em;
+    animation: mark-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+  }
+  @keyframes mark-in {
+    from {
+      background-size: 0% 0.38em;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-theme="bright"] .hero-mark {
       animation: none;
     }
   }

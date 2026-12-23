@@ -11,7 +11,8 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-geist-sans)", ...defaultTheme.fontFamily.sans],
+        // Body face is theme-driven (--body-family in globals.css)
+        sans: ["var(--body-family)", ...defaultTheme.fontFamily.sans],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -48,11 +49,22 @@ const config: Config = {
           foreground: "hsl(var(--card-foreground))",
         },
         // eLearnify360 brand palette
+        // Theme roles (values per theme in globals.css)
         brand: {
-          DEFAULT: "var(--brand)",
-          hover: "var(--brand-hover)",
-          accent: "var(--brand-accent)",
-          tint: "var(--brand-tint)",
+          DEFAULT: "rgb(var(--brand) / <alpha-value>)",
+          hover: "rgb(var(--brand-hover) / <alpha-value>)",
+          ink: "rgb(var(--brand-ink) / <alpha-value>)",
+          text: "rgb(var(--brand-text) / <alpha-value>)",
+          "text-hover": "rgb(var(--brand-text-hover) / <alpha-value>)",
+          tint: "rgb(var(--brand-tint) / <alpha-value>)",
+          line: "rgb(var(--brand-line) / <alpha-value>)",
+          accent: "rgb(var(--brand-accent) / <alpha-value>)",
+        },
+        focus: "rgb(var(--focus) / <alpha-value>)",
+        frame: {
+          mid: "rgb(var(--frame-mid) / <alpha-value>)",
+          end: "rgb(var(--frame-end) / <alpha-value>)",
+          glow: "rgb(var(--frame-glow) / <alpha-value>)",
         },
         signature: {
           indigo: "var(--signature-indigo)",
