@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>eLearnify360 Brand Style Guide</title>
+<style>
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  src: url(assets/schibsted-grotesk-latin.woff2) format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+}
+@page { size: 11in 8.5in; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: 'Schibsted Grotesk', Arial, sans-serif;
+  color: #0f172a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+:root {
+  --brand: #4f46e5; --brand-hover: #4338ca; --ink: #1e1b4b; --tint: #eef2ff;
+  --line: #c7d2fe; --mark: #c7d2fe; --slate-900: #0f172a; --slate-600: #475569;
+  --slate-500: #64748b; --slate-200: #e2e8f0;
+}
+
+.page {
+  width: 11in; height: 8.5in; position: relative; overflow: hidden;
+  page-break-after: always; break-after: page;
+  padding: 0.62in 0.72in 0.55in;
+  background:
+    radial-gradient(5.5in 4in at 104% -8%, rgb(196 181 253 / 0.35), transparent 70%),
+    radial-gradient(5in 3.5in at -6% 108%, rgb(165 180 252 / 0.28), transparent 70%),
+    #f8f8ff;
+  display: flex; flex-direction: column;
+}
+.page:last-child { page-break-after: auto; break-after: auto; }
+.folio {
+  position: absolute; left: 0.72in; right: 0.72in; bottom: 0.32in;
+  display: flex; justify-content: space-between;
+  font-size: 9.5px; color: var(--slate-500); letter-spacing: 0.01em;
+}
+.folio b { color: var(--ink); font-weight: 600; }
+
+h1, h2, h3 { color: var(--ink); }
+.section-num { font-size: 13px; font-weight: 600; color: var(--brand); font-variant-numeric: tabular-nums; }
+h2 {
+  font-size: 44px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.02;
+  margin-top: 6px;
+}
+.lede { margin-top: 12px; max-width: 6.2in; font-size: 15px; line-height: 1.6; color: var(--slate-600); }
+h3 { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+p.small, .small { font-size: 11.5px; color: var(--slate-600); line-height: 1.55; }
+.mark {
+  background-image: linear-gradient(var(--mark), var(--mark));
+  background-repeat: no-repeat; background-position: 0 86%; background-size: 100% 0.38em;
+  padding-inline: 0.06em; margin-inline: -0.06em;
+}
+.glass {
+  background: rgb(255 255 255 / 0.66);
+  border: 1px solid rgb(255 255 255 / 0.9);
+  border-radius: 22px;
+  box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.9), 0 12px 32px -14px rgb(79 70 229 / 0.25);
+}
+.grid { display: grid; gap: 18px; }
+.body { margin-top: 26px; align-items: start; }
+.body + * { margin-top: 28px; }
+ul.rules { list-style: none; display: grid; gap: 8px; }
+ul.rules li { position: relative; padding-left: 20px; font-size: 12px; color: #334155; line-height: 1.5; }
+ul.rules li::before {
+  content: ''; position: absolute; left: 0; top: 6px; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--brand);
+}
+ul.rules.dont li::before { background: none; border: 1.5px solid #be123c; width: 8px; height: 8px; }
+ul.rules.dont li::after {
+  content: ''; position: absolute; left: 1px; top: 10.5px; width: 9px; height: 1.5px; background: #be123c; transform: rotate(-45deg);
+}
+.label { font-size: 10.5px; font-weight: 600; color: var(--slate-500); }
+.do-head { font-size: 12px; font-weight: 700; color: var(--brand); margin-bottom: 10px; }
+.dont-head { font-size: 12px; font-weight: 700; color: #be123c; margin-bottom: 10px; }
+
+/* Cover */
+.cover {
+  padding: 0.8in 0.9in;
+  background:
+    linear-gradient(to right, rgba(49,46,129,0.06) 1px, transparent 1px) 0 0 / 34px 34px,
+    linear-gradient(to bottom, rgba(49,46,129,0.06) 1px, transparent 1px) 0 0 / 34px 34px,
+    radial-gradient(6in 4.6in at 4% 4%, rgb(165 180 252 / 0.6), transparent 70%),
+    radial-gradient(5.6in 4.4in at 98% 10%, rgb(196 181 253 / 0.6), transparent 70%),
+    radial-gradient(5.5in 4in at 80% 100%, rgb(186 230 253 / 0.6), transparent 70%),
+    #f5f6ff;
+}
+.cover .logo { width: 3.1in; }
+.cover h1 {
+  margin-top: auto; font-size: 104px; font-weight: 700; letter-spacing: -0.04em; line-height: 0.94;
+}
+.cover .tag { margin-top: 26px; font-size: 20px; color: var(--slate-600); max-width: 6in; line-height: 1.45; }
+.cover .meta { margin-top: 44px; display: flex; gap: 40px; font-size: 11.5px; color: var(--slate-600); }
+.cover .meta b { display: block; color: var(--ink); font-weight: 600; font-size: 12px; }
+
+/* Contents */
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; margin-top: 34px; }
+.toc div { display: flex; gap: 18px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.toc span:first-child { color: var(--brand); font-weight: 600; width: 22px; font-variant-numeric: tabular-nums; }
+.toc span:nth-child(2) { font-size: 19px; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; }
+.toc span:last-child { margin-left: auto; color: var(--slate-500); font-size: 12px; }
+
+/* Swatches */
+.sw { border-radius: 18px; overflow: hidden; border: 1px solid rgb(15 23 42 / 0.08); background: #fff; }
+.sw .chip { height: 1.05in; display: flex; align-items: flex-end; padding: 10px 12px; font-size: 11px; font-weight: 600; }
+.sw .info { padding: 10px 12px 12px; }
+.sw .name { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.sw .hex { font-size: 11px; color: var(--slate-600); font-variant-numeric: tabular-nums; }
+.sw .use { font-size: 10.5px; color: var(--slate-500); margin-top: 4px; line-height: 1.4; }
+
+/* Type */
+.spec { display: grid; grid-template-columns: 1.6in 1fr; gap: 18px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.spec .meta { font-size: 10.5px; color: var(--slate-500); line-height: 1.5; }
+.spec .meta b { display: block; color: var(--ink); font-size: 12px; font-weight: 600; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 26px; border-radius: 999px; font-weight: 600; font-size: 14px; }
+.btn.primary { background: var(--brand); color: #fff; box-shadow: 0 10px 18px -6px rgb(79 70 229 / 0.45); }
+.btn.hover { background: var(--brand-hover); color: #fff; }
+.btn.outline { background: rgb(255 255 255 / 0.7); color: var(--brand-hover); border: 1px solid var(--line); }
+.pillbar { display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px; }
+.pillbar span { padding: 7px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 500; color: #334155; }
+.pillbar span.on { background: #fff; color: var(--brand-hover); box-shadow: 0 1px 3px rgb(15 23 42 / 0.08); }
+.svc { display: inline-block; border-radius: 8px; border: 1px solid rgb(255 255 255 / 0.9); background: rgb(255 255 255 / 0.7); padding: 6px 13px; font-size: 11.5px; font-weight: 500; color: #334155; margin: 0 6px 6px 0; }
+
+img { display: block; }
+</style>
+</head>
+<body>
+
+<!-- 1. Cover -->
+<section class="page cover">
+  <img class="logo" src="../public/logo/logo-dark.svg" alt="eLearnify360">
+  <h1>Brand<br>style <span class="mark">guide</span></h1>
+  <p class="tag">Custom eLearning that people actually finish. How eLearnify360 looks, sounds and moves, on the web and everywhere else.</p>
+  <div class="meta">
+    <div><b>Version</b>1.0, December 2026</div>
+    <div><b>Studio</b>Toronto, Canada</div>
+    <div><b>Contact</b>info@elearnify360.com</div>
+  </div>
+</section>
+
+<!-- 2. Contents -->
+<section class="page">
+  <div class="section-num">Contents</div>
+  <h2>What's inside</h2>
+  <p class="lede">Use this guide when you make anything that carries the eLearnify360 name: the website, proposals, decks, social posts, course title screens and email.</p>
+  <div class="toc">
+    <div><span>01</span><span>Who we are</span><span>3</span></div>
+    <div><span>06</span><span>Shape and material</span><span>8</span></div>
+    <div><span>02</span><span>Logo</span><span>4</span></div>
+    <div><span>07</span><span>Components</span><span>9</span></div>
+    <div><span>03</span><span>Logo do's and don'ts</span><span>5</span></div>
+    <div><span>08</span><span>Imagery</span><span>10</span></div>
+    <div><span>04</span><span>Colour</span><span>6</span></div>
+    <div><span>09</span><span>Voice and writing</span><span>11</span></div>
+    <div><span>05</span><span>Typography</span><span>7</span></div>
+    <div><span>10</span><span>Motion</span><span>12</span></div>
+  </div>
+  <div class="folio"><span><b>eLearnify360</b> Brand style guide</span><span>2</span></div>
+</section>
+
+<!-- 3. Who we are -->
+<section class="page">
+  <div class="section-num">01</div>
+  <h2>Who we are</h2>
+  <p class="lede">eLearnify360 is a custom eLearning studio in Toronto. We turn an organisation's expertise into interactive, LMS-ready courses and training video, built by one senior team.</p>
+  <div class="body grid" style="grid-template-columns: 1.15fr 1fr; gap: 26px;">
+    <div class="glass" style="padding: 28px 30px;">
+      <div class="label">Tagline</div>
+      <p style="margin-top: 8px; font-size: 30px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink);">Custom eLearning that people actually <span class="mark">finish</span>.</p>
+      <div class="label" style="margin-top: 26px;">Who we talk to</div>
+      <p class="small" style="margin-top: 6px; font-size: 12.5px;">HR and L&amp;D leads at mid-to-large organisations who need onboarding, compliance and skills training built, and don't have the time or tools to build it in-house. We focus on healthcare, finance and technology.</p>
+      <div class="label" style="margin-top: 20px;">What success looks like</div>
+      <p class="small" style="margin-top: 6px; font-size: 12.5px;">A client launches a course their learners finish, without managing a chain of agency handoffs.</p>
+    </div>
+    <div>
+      <h3>What the brand stands for</h3>
+      <div class="grid" style="margin-top: 14px; gap: 14px;">
+        <div><b style="color: var(--ink);">Show the work.</b><p class="small">Real demos and case studies are our strongest proof. Let people try a course before they talk to us.</p></div>
+        <div><b style="color: var(--ink);">One team, no handoffs.</b><p class="small">The people a client talks to are the people who build the course.</p></div>
+        <div><b style="color: var(--ink);">Honest proof only.</b><p class="small">No invented numbers, quotes, logos or certifications. Ever.</p></div>
+        <div><b style="color: var(--ink);">Custom, not off the shelf.</b><p class="small">Every course is made from the client's own material.</p></div>
+        <div><b style="color: var(--ink);">AI with a human check.</b><p class="small">We use AI for presenter video, research and scripting, and the team always reviews it.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><span><b>eLearnify360</b> Brand style guide</span><span>3</span></div>
+</section>
+
+<!-- 4. Logo -->
+<section class="page">
+  <div class="section-num">02</div>
+  <h2>Logo</h2>
+  <p class="lede">The logo is the wordmark with the graduation cap sitting on the "e". The cap carries the brand gradient; the wordmark stays solid.</p>
+  <div class="body grid" style="grid-template-columns: 1fr 1fr; gap: 14px 18px;">
+    <div class="glass" style="display: grid; place-items: center; background: #fff; height: 2.7in;">
+      <img src="../public/logo/logo-dark.svg" style="width: 3.2in;" alt="">
+    </div>
+    <div style="display: grid; place-items: center; background: #020617; border-radius: 22px; height: 2.7in;">
+      <img src="../public/logo/logo-light.svg" style="width: 3.2in;" alt="">
+    </div>
+    <div>
+      <h3>Primary (dark)</h3>
+      <p class="small" style="margin-top: 4px;">For white, light and wash backgrounds. Wordmark in Midnight Indigo #1E1B4B.<br>File: <code>logo-dark.svg</code></p>
+    </div>
+    <div>
+      <h3>Reversed (light)</h3>
+      <p class="small" style="margin-top: 4px;">For the dark footer, dark photos and dark slides. White wordmark.<br>File: <code>logo-light.svg</code></p>
+    </div>
+  </div>
+  <div class="grid" style="grid-template-columns: 1.3fr 1fr; gap: 26px; margin-bottom: 18px;">
+    <div style="display: flex; gap: 22px; align-items: center;">
+      <div style="position: relative; padding: 22px 26px; border: 1.5px dashed #a5b4fc; border-radius: 10px; background: #fff;">
+        <img src="../public/logo/logo-dark.svg" style="width: 1.9in; outline: 1px solid #e0e7ff;" alt="">
+      </div>
+      <div>
+        <h3>Clear space</h3>
+        <p class="small" style="margin-top: 4px;">Keep space around the logo at least the height of the "e" on every side. Nothing else enters that box.</p>
+      </div>
+    </div>
+    <div style="display: flex; gap: 22px; align-items: center;">
+      <img src="../public/logo/logo-dark.svg" style="width: 120px;" alt="">
+      <div>
+        <h3>Minimum size</h3>
+        <p class="small" style="margin-top: 4px;">120 px wide on screen, 1.25 in (32 mm) in print. Website header: 44 px tall on desktop, 36 px on mobile.</p>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><span><b>eLearnify360</b> Brand style guide</span><span>4</span></div>
+</section>
+
+<!-- 5. Logo do / don't -->
+<section class="page">
+  <div class="section-num">03</div>
+  <h2>Logo do's and don'ts</h2>
+  <p class="lede">Always use the supplied SVG files. Never redraw, retype or rebuild the logo.</p>
+  <div class="body grid" style="grid-template-columns: repeat(4, 1fr); gap: 16px; grid-auto-rows: min-content;">
+    <figure>
+      <div style="height: 1.8in; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(135deg,#fff,#eef2ff 60%,#ede9fe); border: 1px solid #e0e7ff;"><img src="../public/logo/logo-dark.svg" style="width: 75%;" alt=""></div>
+      <figcaption class="small" style="margin-top: 8px;"><b style="color: var(--brand);">Do</b> place the dark logo on white or the indigo-violet wash.</figcaption>
+    </figure>
+    <figure>
+      <div style="height: 1.8in; border-radius: 16px; display: grid; place-items: center; background: #312e81;"><img src="../public/logo/logo-light.svg" style="width: 75%;" alt=""></div>
+      <figcaption class="small" style="margin-top: 8px;"><b style="color: var(--brand);">Do</b> use the reversed logo on deep indigo or near-black.</figcaption>
+    </figure>
+    <figure>
+      <div style="height: 1.8in; border-radius: 16px; display: grid; place-items: center; background: #fff; border: 1px solid #e0e7ff; overflow: hidden;"><img src="../public/logo/logo-dark.svg" style="width: 75%; transform: scaleX(1.35) scaleY(0.8);" alt=""></div>
+      <figcaption class="small" style="margin-top: 8px;"><b style="color: #be123c;">Don't</b> stretch, squash or skew it.</figcaption>
+    </figure>
+    <figure>
+      <div style="height: 1.8in; border-radius: 16px; display: grid; place-items: center; background: #fff; border: 1px solid #e0e7ff;"><img src="../public/logo/logo-dark.svg" style="width: 75%; filter: hue-rotate(150deg) saturate(2);" alt=""></div>
+      <figcaption class="small" style="margin-top: 8px;"><b style="color: #be123c;">Don't</b> recolour the cap or the wordmark.</figcaption>
+    </figure>
+    <figure>
+      <div style="height: 1.8in; border-radius: 16px; display: grid; place-items: center; background: url('assets/construction.jpg') center/cover;"><img src="../public/logo/logo-dark.svg" style="width: 75%;" alt=""></div>
+      <figcaption class="small" style="margin-top: 8px;"><b style="color: #be123c;">Don't</b> put it on busy photos. Add a frosted panel or use a plain area.</figcaption>
+    </figure>
+    <figure>
+      <div style="height: 1.8in; border-radius: 16px; display: grid; place-items: center; background: #fff; border: 1px solid #e0e7ff;"><img src="../public/logo/logo-dark.svg" style="width: 75%; transform: rotate(-12deg);" alt=""></div>
+      <figcaption class="small" style="margin-top: 8px;"><b style="color: #be123c;">Don't</b> rotate it or set it on a curve.</figcaption>
+    </figure>
+    <figure>
+      <div style="height: 1.8in; border-radius: 16px; display: grid; place-items: center; background: #fff; border: 1px solid #e0e7ff;"><img src="../public/logo/logo-dark.svg" style="width: 75%; filter: drop-shadow(4px 6px 4px rgb(0 0 0 / 0.45));" alt=""></div>
+      <figcaption class="small" style="margin-top: 8px;"><b style="color: #be123c;">Don't</b> add shadows, outlines, glows or 3D effects.</figcaption>
+    </figure>
+    <figure>
+      <div style="height: 1.8in; border-radius: 16px; display: grid; place-items: center; background: #fff; border: 1px solid #e0e7ff;"><img src="../public/logo/logo-dark.svg" style="width: 75%; opacity: 0.3;" alt=""></div>
+      <figcaption class="small" style="margin-top: 8px;"><b style="color: #be123c;">Don't</b> fade it or use it as a watermark behind text.</figcaption>
+    </figure>
+  </div>
+  <div class="folio"><span><b>eLearnify360</b> Brand style guide</span><span>5</span></div>
+</section>
+
+<!-- 6. Colour -->
+<section class="page">
+  <div class="section-num">04</div>
+  <h2>Colour</h2>
+  <p class="lede">Bright indigo on light, airy backgrounds. Indigo means "you can click this". Everything else stays quiet so the course work can lead.</p>
+  <div class="body" style="margin-top: 20px;">
+    <div class="grid" style="grid-template-columns: repeat(5, 1fr); gap: 12px;">
+      <div class="sw"><div class="chip" style="background: #4f46e5; color: #fff;">Aa 6.3:1</div><div class="info"><div class="name">Indigo</div><div class="hex">#4F46E5 · RGB 79 70 229</div><div class="use">Buttons, links, selected states, focus rings.</div></div></div>
+      <div class="sw"><div class="chip" style="background: #4338ca; color: #fff;">Aa 7.9:1</div><div class="info"><div class="name">Deep Indigo</div><div class="hex">#4338CA · RGB 67 56 202</div><div class="use">Hover and pressed states, outline button text.</div></div></div>
+      <div class="sw"><div class="chip" style="background: #1e1b4b; color: #fff;">Aa 16:1</div><div class="info"><div class="name">Midnight Indigo</div><div class="hex">#1E1B4B · RGB 30 27 75</div><div class="use">Logo wordmark, hero and section headlines.</div></div></div>
+      <div class="sw"><div class="chip" style="background: #c7d2fe; color: #1e1b4b;">Aa 10.7:1</div><div class="info"><div class="name">Highlighter</div><div class="hex">#C7D2FE · RGB 199 210 254</div><div class="use">Marker stroke under one key word. Outline borders.</div></div></div>
+      <div class="sw"><div class="chip" style="background: #eef2ff; color: #4f46e5;">Aa 5.6:1</div><div class="info"><div class="name">Indigo Tint</div><div class="hex">#EEF2FF · RGB 238 242 255</div><div class="use">Light fills, active tab, hover backgrounds.</div></div></div>
+    </div>
+    <div class="grid" style="grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 12px;">
+      <div class="sw"><div class="chip" style="background: #0f172a; color: #fff; height: 0.62in;">Aa 17.9:1</div><div class="info"><div class="name">Ink</div><div class="hex">#0F172A</div><div class="use">Card titles, strong body text.</div></div></div>
+      <div class="sw"><div class="chip" style="background: #475569; color: #fff; height: 0.62in;">Aa 7.6:1</div><div class="info"><div class="name">Slate</div><div class="hex">#475569</div><div class="use">Body copy and descriptions.</div></div></div>
+      <div class="sw"><div class="chip" style="background: #64748b; color: #fff; height: 0.62in;">Aa 4.8:1</div><div class="info"><div class="name">Muted Slate</div><div class="hex">#64748B</div><div class="use">Captions, labels, meta.</div></div></div>
+      <div class="sw"><div class="chip" style="background: #f5f6ff; color: #475569; height: 0.62in; border-bottom: 1px solid #e2e8f0;">Aa</div><div class="info"><div class="name">Mist</div><div class="hex">#F5F6FF</div><div class="use">Page background under the colour washes.</div></div></div>
+      <div class="sw"><div class="chip" style="background: #020617; color: #a5b4fc; height: 0.62in;">Aa 10.1:1</div><div class="info"><div class="name">Night</div><div class="hex">#020617 + #A5B4FC</div><div class="use">Footer only, with Periwinkle as its accent.</div></div></div>
+    </div>
+    <div class="grid" style="grid-template-columns: 1.2fr 1fr; gap: 22px; margin-top: 16px; align-items: center;">
+      <div style="display: flex; gap: 14px; align-items: center;">
+        <div style="width: 2.2in; height: 0.55in; border-radius: 999px; background: linear-gradient(90deg,#5b50e7,#7c3aed,#d946ef);"></div>
+        <div class="small"><b style="color: var(--ink);">Cap gradient</b> #5B50E7 → #7C3AED → #D946EF. Lives in the logo only. Never on buttons, text or backgrounds.</div>
+      </div>
+      <div style="display: flex; gap: 14px; align-items: center;">
+        <div style="width: 1.6in; height: 0.55in; border-radius: 14px; background: radial-gradient(circle at 10% 20%, #a5b4fc, transparent 60%), radial-gradient(circle at 90% 40%, #c4b5fd, transparent 60%), radial-gradient(circle at 60% 100%, #bae6fd, transparent 60%), #f5f6ff;"></div>
+        <div class="small"><b style="color: var(--ink);">Aurora wash</b> Soft pools of periwinkle, lavender and sky blue behind the frosted glass.</div>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><span><b>eLearnify360</b> Brand style guide</span><span>6</span></div>
+</section>
+
+<!-- 7. Typography -->
+<section class="page">
+  <div class="section-num">05</div>
+  <h2>Typography</h2>
+  <p class="lede">One family: <b style="color: var(--ink);">Schibsted Grotesk</b>. Weight and size carry the hierarchy. Free from Google Fonts; use Arial when it isn't available.</p>
+  <div class="body" style="margin-top: 10px;">
+    <div class="spec"><div class="meta"><b>Display</b>Bold 700 · 96 px · 0.98 leading · −3.5% tracking. Hero headline only.</div><div style="font-size: 54px; font-weight: 700; letter-spacing: -0.035em; line-height: 0.98; color: var(--ink);">Your course on <span class="mark">demand</span></div></div>
+    <div class="spec"><div class="meta"><b>Section title</b>Bold 700 · 48 px (36 px mobile) · −3.5% tracking</div><div style="font-size: 38px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; color: var(--slate-900);">What we do</div></div>
+    <div class="spec"><div class="meta"><b>Sub-heading</b>Semibold 600 · 30–36 px · 1.25 leading</div><div style="font-size: 25px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; color: #1e293b;">Turn raw expertise into a course people finish.</div></div>
+    <div class="spec"><div class="meta"><b>Card title</b>Semibold 600 · 20–24 px</div><div style="font-size: 19px; font-weight: 600; color: var(--slate-900);">Cybersecurity Awareness Training</div></div>
+    <div class="spec"><div class="meta"><b>Body</b>Regular 400 · 18 px · 1.75 leading · Slate</div><div style="font-size: 14.5px; line-height: 1.75; color: var(--slate-600); max-width: 6in;">Work directly with a senior team that turns your expertise into interactive, LMS-ready courses: storyboard, design, AI media and build, without agency layers or handoffs.</div></div>
+    <div class="spec" style="border-bottom: 0;"><div class="meta"><b>Label</b>Medium 500 · 14 px · Indigo or Muted Slate</div><div style="font-size: 12.5px; font-weight: 500; color: var(--brand);">Case study <span style="color: var(--slate-500);">· Storyline 360</span></div></div>
+  </div>
+  <p class="small" style="margin-top: 14px;"><b style="color: var(--ink);">Rules:</b> sentence case for every heading and button. No all-caps eyebrow labels above headings. Keep body lines to about 65–75 characters. Highlight at most one word per headline.</p>
+  <div class="folio"><span><b>eLearnify360</b> Brand style guide</span><span>7</span></div>
+</section>
+
+<!-- 8. Shape and material -->
+<section class="page">
+  <div class="section-num">06</div>
+  <h2>Shape and material</h2>
+  <p class="lede">Soft, round and light. One material, frosted glass over the aurora wash, used the same way everywhere.</p>
+  <div class="body grid" style="grid-template-columns: 1.1fr 1fr; gap: 28px;">
+    <div style="position: relative; border-radius: 26px; overflow: hidden; padding: 30px; background: radial-gradient(3in 2.4in at 8% 10%, rgb(165 180 252 / 0.75), transparent 70%), radial-gradient(3in 2.4in at 95% 30%, rgb(196 181 253 / 0.75), transparent 70%), radial-gradient(3in 2.4in at 40% 105%, rgb(186 230 253 / 0.8), transparent 70%), #f5f6ff;">
+      <div class="glass" style="padding: 24px 26px; background: rgb(255 255 255 / 0.55);">
+        <div style="font-size: 22px; font-weight: 600; letter-spacing: -0.015em; color: #1e293b; line-height: 1.25;">Frosted glass card</div>
+        <p class="small" style="margin-top: 8px;">White at 50% with a 20 px background blur, a 1 px white border, a bright top edge and a soft indigo glow underneath.</p>
+        <div style="margin-top: 14px;"><span class="svc">Instructional design</span><span class="svc">Storyboarding</span><span class="svc">Simulations</span></div>
+      </div>
+      <div style="display: flex; gap: 10px; margin-top: 18px; align-items: center;">
+        <span class="label" style="color: #312e81;">Highlighter</span>
+        <span style="font-size: 24px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink);">people <span class="mark">finish</span></span>
+      </div>
+    </div>
+    <div>
+      <h3>Corner radius</h3>
+      <div style="display: flex; gap: 16px; align-items: flex-end; margin-top: 14px;">
+        <div style="text-align: center;"><div style="width: 62px; height: 44px; border-radius: 8px; background: var(--tint); border: 1px solid var(--line);"></div><div class="label" style="margin-top: 6px;">8 px<br>chips</div></div>
+        <div style="text-align: center;"><div style="width: 70px; height: 54px; border-radius: 16px; background: var(--tint); border: 1px solid var(--line);"></div><div class="label" style="margin-top: 6px;">16 px<br>images</div></div>
+        <div style="text-align: center;"><div style="width: 80px; height: 64px; border-radius: 24px; background: var(--tint); border: 1px solid var(--line);"></div><div class="label" style="margin-top: 6px;">24 px<br>cards</div></div>
+        <div style="text-align: center;"><div style="width: 92px; height: 40px; border-radius: 999px; background: var(--brand);"></div><div class="label" style="margin-top: 6px;">Full<br>buttons</div></div>
+      </div>
+      <h3 style="margin-top: 26px;">Layout</h3>
+      <ul class="rules" style="margin-top: 10px;">
+        <li>Content sits in a 1440 px column with 24 px side margins (32 px on desktop).</li>
+        <li>Sections are separated by space, 64 px on mobile and 96 px on desktop, not by lines or colour blocks.</li>
+        <li>Backgrounds stay light. The footer is the only dark area.</li>
+        <li>Images sit inside a glass frame with an 8 px inset and nested corners (24 px outside, 16 px inside).</li>
+        <li>A faint blueprint grid can sit behind the hero only.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="folio"><span><b>eLearnify360</b> Brand style guide</span><span>8</span></div>
+</section>
+
+<!-- 9. Components -->
+<section class="page">
+  <div class="section-num">07</div>
+  <h2>Components</h2>
+  <p class="lede">Every clickable thing is a pill. Indigo for the main action, white outline for everything else.</p>
+  <div class="body grid" style="grid-template-columns: 1fr 1fr; gap: 26px 34px; align-content: start;">
+    <div>
+      <h3>Buttons</h3>
+      <div style="display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap;">
+        <span class="btn primary">Book a free call</span>
+        <span class="btn hover">Hover</span>
+        <span class="btn outline">See how it works</span>
+      </div>
+      <p class="small" style="margin-top: 10px;">Primary: Indigo fill, white text, soft indigo shadow, 56 px tall on the web. Hover deepens to #4338CA. Use one primary button per view; booking the discovery call is the main conversion.</p>
+    </div>
+    <div>
+      <h3>Filter bar</h3>
+      <div class="glass pillbar" style="margin-top: 14px;"><span class="on">All 19</span><span>Case studies 1</span><span>Courses 16</span><span>AI video 2</span></div>
+      <p class="small" style="margin-top: 10px;">A frosted pill track. The active option turns into a white pill with Deep Indigo text. Counts sit in a lighter tone.</p>
+    </div>
+    <div>
+      <h3>Service tags</h3>
+      <div style="margin-top: 14px; padding: 16px; border-radius: 18px; background: linear-gradient(135deg,#eef2ff,#ede9fe);"><span class="svc">Instructional design</span><span class="svc">Storyboarding</span><span class="svc">Custom courses</span><span class="svc">Quizzes and assessments</span></div>
+      <p class="small" style="margin-top: 10px;">Small frosted chips with 8 px corners. Labels only, never clickable.</p>
+    </div>
+    <div>
+      <h3>Work card</h3>
+      <div style="display: flex; gap: 16px; margin-top: 14px; align-items: flex-start;">
+        <div class="glass" style="padding: 6px; border-radius: 18px; width: 1.9in; flex-shrink: 0;"><img src="assets/cybersecurity.jpg" style="width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 12px;" alt=""></div>
+        <div>
+          <div style="font-size: 11px; font-weight: 500; color: var(--brand);">Case study <span style="color: var(--slate-500);">· Storyline 360</span></div>
+          <div style="font-size: 16px; font-weight: 600; color: var(--slate-900); line-height: 1.25; margin-top: 3px;">Cybersecurity Awareness Training</div>
+          <div style="display: flex; gap: 6px; margin-top: 10px;"><span class="btn primary" style="height: 30px; padding: 0 12px; font-size: 11px; box-shadow: none;">Read case study</span><span class="btn outline" style="height: 30px; padding: 0 12px; font-size: 11px;">View demo ↗</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="small" style="margin-top: 34px; max-width: 8in;"><b style="color: var(--ink);">Accessibility:</b> target WCAG 2.2 AA. Text contrast at least 4.5:1, focus rings in Indigo on every control, tap targets at least 44 px, and a pause button on anything that moves on its own.</p>
+  <div class="folio"><span><b>eLearnify360</b> Brand style guide</span><span>9</span></div>
+</section>
+
+<!-- 10. Imagery -->
+<section class="page">
+  <div class="section-num">08</div>
+  <h2>Imagery</h2>
+  <p class="lede">The work is the hero. Real course screens and demo footage come first; photos and illustrations support them.</p>
+  <div class="body grid" style="grid-template-columns: 1.35fr 1fr 0.8fr; gap: 18px; grid-template-rows: auto auto;">
+    <figure>
+      <div class="glass" style="padding: 7px;"><img src="assets/office-ergonomics.jpg" style="width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 15px;" alt=""></div>
+      <figcaption style="margin-top: 10px;"><h3>1. Real course screens</h3><p class="small">Screenshots and loops from courses we built, framed in glass. Show the actual interaction, not a mock-up.</p></figcaption>
+    </figure>
+    <figure>
+      <div style="border-radius: 22px; overflow: hidden; position: relative;"><img src="assets/clinic.jpg" style="width: 100%; aspect-ratio: 4/5; object-fit: cover; max-height: 2.95in;" alt=""></div>
+      <figcaption style="margin-top: 10px;"><h3>2. Bright workplace photos</h3><p class="small">Natural light, real-looking teams at work in our industries. Warm, never staged handshakes.</p></figcaption>
+    </figure>
+    <figure>
+      <div class="glass" style="padding: 7px; background: #fff;"><div style="background: linear-gradient(135deg,#eef2ff,#ede9fe); border-radius: 15px;"><img src="../public/images/team/saloni-bansal.svg" style="width: 100%; aspect-ratio: 1; object-fit: contain;" alt=""></div></div>
+      <figcaption style="margin-top: 10px;"><h3>3. Team illustrations</h3><p class="small">Black line portraits (DiceBear Notionists) on a soft indigo wash.</p></figcaption>
+    </figure>
+  </div>
+  <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 18px;">
+    <div><div class="do-head">Do</div><ul class="rules"><li>Use screens from real client and demo courses.</li><li>Crop to 16:10 or 16:9 and keep interface text readable.</li><li>Write alt text that says what the screen shows.</li></ul></div>
+    <div><div class="dont-head">Don't</div><ul class="rules dont"><li>Use generic stock of people pointing at laptops.</li><li>Show client logos or quotes without approval.</li><li>Add filters, heavy tints or the brand gradient over photos.</li></ul></div>
+  </div>
+  <div class="folio"><span><b>eLearnify360</b> Brand style guide</span><span>10</span></div>
+</section>
+
+<!-- 11. Voice -->
+<section class="page">
+  <div class="section-num">09</div>
+  <h2>Voice and writing</h2>
+  <p class="lede">Direct, confident and a little pointed. We write for busy HR and L&amp;D buyers, in plain words, as the people who will actually build their course.</p>
+  <div class="body grid" style="grid-template-columns: 1fr 1fr 1fr; gap: 16px; grid-auto-rows: min-content;">
+    <div class="glass" style="padding: 20px 22px;"><h3>Plain, not clever</h3><p class="small" style="margin-top: 6px;">Say what we do in words a buyer would use. Short sentences. One idea each.</p></div>
+    <div class="glass" style="padding: 20px 22px;"><h3>Specific, not hyped</h3><p class="small" style="margin-top: 6px;">Name the tool, the format, the timeline. Skip "world-class", "cutting-edge" and "solutions".</p></div>
+    <div class="glass" style="padding: 20px 22px;"><h3>Honest, always</h3><p class="small" style="margin-top: 6px;">No made-up stats, quotes or claims. If something isn't confirmed yet, it doesn't go out.</p></div>
+  </div>
+  <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 4px;">
+    <div style="border-radius: 18px; padding: 18px 22px; background: #fff; border: 1px solid #e0e7ff;">
+      <div class="do-head">Write this</div>
+      <p style="font-size: 15px; color: var(--ink); font-weight: 600; line-height: 1.4;">"Not another slide deck. A real learning product."</p>
+      <p style="font-size: 15px; color: var(--ink); font-weight: 600; line-height: 1.4; margin-top: 10px;">"Turn raw expertise into a course people finish."</p>
+    </div>
+    <div style="border-radius: 18px; padding: 18px 22px; background: #fff; border: 1px solid #fecdd3;">
+      <div class="dont-head">Not this</div>
+      <p style="font-size: 15px; color: #64748b; line-height: 1.4;">"We leverage cutting-edge solutions to empower synergistic learning journeys."</p>
+      <p style="font-size: 15px; color: #64748b; line-height: 1.4; margin-top: 10px;">"Trusted by 500+ companies worldwide."</p>
+    </div>
+  </div>
+  <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 30px; margin: 18px 0 14px;">
+    <ul class="rules">
+      <li>Write the name as <b>eLearnify360</b>: lowercase e, capital L, no space.</li>
+      <li>Use sentence case for headings and buttons. Buttons start with a verb: "Book a free call".</li>
+      <li>Follow the site's spelling: organisation, finalise, colour.</li>
+    </ul>
+    <ul class="rules">
+      <li>Use colons, commas or full stops instead of em dashes.</li>
+      <li>Put anything still to confirm in [square brackets] so it's easy to find before publishing.</li>
+      <li>Speak as "we" to "you". Avoid jargon like "modalities" or "learning journeys".</li>
+    </ul>
+  </div>
+  <div class="folio"><span><b>eLearnify360</b> Brand style guide</span><span>11</span></div>
+</section>
+
+<!-- 12. Motion -->
+<section class="page">
+  <div class="section-num">10</div>
+  <h2>Motion</h2>
+  <p class="lede">Calm and purposeful. Motion helps people notice the work; it never performs for its own sake.</p>
+  <div class="body grid" style="grid-template-columns: 1fr 1fr 1fr; gap: 16px; grid-auto-rows: min-content;">
+    <div class="glass" style="padding: 22px;">
+      <div style="height: 0.9in; display: flex; align-items: flex-end; gap: 10px;">
+        <div style="width: 42px; height: 42px; border-radius: 12px; background: var(--line); opacity: 0.35; transform: translateY(-20px);"></div>
+        <div style="width: 42px; height: 42px; border-radius: 12px; background: var(--line); opacity: 0.65; transform: translateY(-10px);"></div>
+        <div style="width: 42px; height: 42px; border-radius: 12px; background: var(--brand);"></div>
+      </div>
+      <h3 style="margin-top: 14px;">Rise in</h3>
+      <p class="small" style="margin-top: 4px;">Sections fade up 16–28 px, once, as they scroll into view. 0.4–0.8 s, easing cubic-bezier(0.22, 1, 0.36, 1).</p>
+    </div>
+    <div class="glass" style="padding: 22px;">
+      <div style="height: 0.9in; display: flex; align-items: center;"><span style="font-size: 34px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink);">on <span class="mark">demand</span></span></div>
+      <h3 style="margin-top: 14px;">One signature moment</h3>
+      <p class="small" style="margin-top: 4px;">Each page gets one authored moment, like the highlighter sweeping under a word or a notes-to-course sequence. Not more.</p>
+    </div>
+    <div class="glass" style="padding: 22px;">
+      <div style="height: 0.9in; display: flex; gap: 8px; overflow: hidden;">
+        <div style="flex: 1; display: grid; gap: 8px;"><div style="border-radius: 10px; background: #c7d2fe;"></div><div style="border-radius: 10px; background: #e0e7ff;"></div></div>
+        <div style="flex: 1; display: grid; gap: 8px; transform: translateY(-14px);"><div style="border-radius: 10px; background: #ddd6fe;"></div><div style="border-radius: 10px; background: #c7d2fe;"></div></div>
+      </div>
+      <h3 style="margin-top: 14px;">Ambient reels</h3>
+      <p class="small" style="margin-top: 4px;">Slow, looping course footage in the hero. Muted, plays only while visible, and always has a pause button.</p>
+    </div>
+  </div>
+  <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 20px;">
+    <div><div class="do-head">Do</div><ul class="rules"><li>Respect "reduce motion" settings: show the final state with no movement.</li><li>Keep hover changes to colour and gentle shadow.</li></ul></div>
+    <div><div class="dont-head">Don't</div><ul class="rules dont"><li>Bounce, spin, parallax or auto-play sound.</li><li>Animate every card in a grid one after another.</li></ul></div>
+  </div>
+  <div style="border-top: 1px solid var(--line); padding-top: 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+    <img src="../public/logo/logo-dark.svg" style="width: 1.7in;" alt="">
+    <p class="small">Questions about the brand? <b style="color: var(--ink);">info@elearnify360.com</b> · elearnify360.com</p>
+  </div>
+  <div class="folio"><span><b>eLearnify360</b> Brand style guide</span><span>12</span></div>
+</section>
+
+</body>
+</html>

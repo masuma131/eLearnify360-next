@@ -9,7 +9,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Building2,
-  CalendarDays,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -18,8 +17,8 @@ import {
   HardHat,
   HeartHandshake,
   HeartPulse,
-  Landmark,
   Pause,
+  PiggyBank,
   Play,
   PlayCircle,
   ShieldCheck,
@@ -33,6 +32,7 @@ import {
 } from 'framer-motion'
 
 import Footer from '@/components/layout/Footer'
+import BrandVideoPlayer from '@/components/marketing/BrandVideoPlayer'
 import Navbar from '@/components/layout/Navbar'
 import { Button } from '@/components/ui/button'
 
@@ -52,74 +52,87 @@ const galleryColumnTwo = [
   `${VID}/communication-2.mp4`,
 ]
 
-// Sub-service `href`s are placeholders — point them at the real service pages.
 const whatWeDo = [
   {
-    title: 'Content development',
-    heading:
-      'Turn raw expertise into a clear, ready-to-build course blueprint.',
+    title: 'eLearning content development',
+    heading: 'Turn raw expertise into a course people finish.',
     description:
-      'From research to storyboard, we shape your knowledge into a structured, script-ready plan your course can actually be built from.',
+      'We design the learning, write the content and storyboard every screen, then build custom courses with simulations, quizzes and assessments.',
     services: [
-      { label: 'Content writing', href: '/services/content-writing' },
-      { label: 'Storyboarding', href: '/services/storyboarding' },
-      {
-        label: 'Curriculum structuring',
-        href: '/services/curriculum-structuring',
-      },
-      { label: 'Instructional design', href: '/services/instructional-design' },
+      'Instructional design',
+      'Storyboarding',
+      'Custom courses',
+      'Simulations',
+      'Quizzes and assessments',
     ],
   },
   {
-    title: 'Learning development',
-    heading: 'Build interactive courses learners actually finish.',
+    title: 'Course conversion & modernization',
+    heading: 'Give your existing training a second life.',
     description:
-      "We develop engaging, interactive courses in the industry's leading authoring tools — ready to deploy on any LMS.",
+      'We turn PDFs, slide decks and outdated courses into modern, interactive eLearning, and keep your courses up to date as things change.',
     services: [
-      {
-        label: 'Online course creation',
-        href: '/services/online-course-creation',
-      },
-      { label: 'Articulate Storyline 360', href: '/services/storyline-360' },
-      { label: 'Rise 360 development', href: '/services/rise-360' },
-      { label: 'iSpring development', href: '/services/ispring' },
-      { label: 'Rapid e-learning', href: '/services/rapid-elearning' },
-      {
-        label: 'Blended learning solutions',
-        href: '/services/blended-learning',
-      },
+      'PDF to eLearning',
+      'PowerPoint conversion',
+      'Legacy course redesign',
+      'Content updates',
     ],
   },
   {
-    title: 'AI explainer video production',
-    heading: 'Bring complex topics to life with modern video.',
+    title: 'Video & multimedia production',
+    heading: 'Bring complex topics to life with video.',
     description:
-      'From AI presenters to animated explainers, we produce professional video that makes your content click.',
+      'From AI presenters to animated explainers, we produce clear, professional video and voiceover for courses and internal comms.',
     services: [
-      { label: 'AI avatar videos', href: '/services/ai-avatar-videos' },
-      { label: 'Animated explainers', href: '/services/animated-explainers' },
-      { label: 'Whiteboard videos', href: '/services/whiteboard-videos' },
-      { label: 'Voiceover & narration', href: '/services/voiceover' },
+      'AI presenter videos',
+      'Animated explainers',
+      'Voiceover',
+      'Training videos',
     ],
   },
   {
-    title: 'LMS integration',
-    heading: 'Get your course live, hosted, and fully tracked.',
+    title: 'LMS & learning platforms',
+    heading: 'Get your training live, tracked and easy to reach.',
     description:
-      'We configure, brand, and publish your course to your LMS — set up and ready for learners from day one.',
+      'We set up your LMS or build a custom learning portal, package courses as SCORM or xAPI, and connect them to the tools you already use.',
     services: [
-      { label: 'LMS setup & configuration', href: '/services/lms-setup' },
-      { label: 'SCORM / xAPI packaging', href: '/services/scorm-packaging' },
-      { label: 'Course hosting', href: '/services/course-hosting' },
-      { label: 'Tracking & reporting', href: '/services/tracking-reporting' },
-      { label: 'LMS consulting', href: '/services/lms-consulting' },
+      'LMS setup',
+      'Custom learning portals',
+      'Website development',
+      'SCORM and xAPI',
+      'Integrations',
+    ],
+  },
+  {
+    title: 'Accessibility & quality assurance',
+    heading: 'Courses everyone can use, checked before launch.',
+    description:
+      'We build to WCAG and AODA standards, test with screen readers, and audit existing courses so problems are fixed before learners find them.',
+    services: [
+      'WCAG and AODA accessibility',
+      'Screen reader testing',
+      'Course audits',
+    ],
+  },
+  {
+    title: 'AI & learning automation',
+    heading: 'Let AI handle the busywork around learning.',
+    description:
+      'We add AI tutors and assistants to your training, and automate enrolment, reporting and the admin workflows around it.',
+    services: [
+      'AI tutors',
+      'Intelligent assistants',
+      'Automated enrolment',
+      'Reporting',
+      'Workflow automation',
     ],
   },
 ]
 
 // Placeholder demo media — swap for the real "how it works" video later.
-const DEMO_POSTER = '/images/work/sales-ai-system.png'
-const DEMO_VIDEO = '/videos/sales-ai-system.mp4'
+const DEMO_POSTER = '/images/landing-page/elearnify360-ad-2-poster.webp'
+const DEMO_VIDEO = '/videos/elearnify360-ad-2.mp4'
+const DEMO_CAPTIONS = '/videos/elearnify360-ad-2.vtt'
 
 const INDUSTRY_IMG = '/images/landing-page/industries'
 
@@ -142,7 +155,7 @@ const industries = [
   {
     name: 'Finance & Banking',
     src: `${INDUSTRY_IMG}/Collaborative Financial Strategy Meeting.png`,
-    icon: Landmark,
+    icon: PiggyBank,
     blurb:
       'Regulatory, AML, and product training that stands up to audits and scales with your teams.',
   },
@@ -192,8 +205,7 @@ const caseStudies = [
       'An interactive, scenario-based course covering phishing, MFA, and safe data handling — built in Storyline with branching assessments.',
     image: '/images/work/cybersecurity-awareness.png',
     href: '/work',
-    // TODO: point at each case study's own page.
-    learnMoreHref: '#',
+    learnMoreHref: '/our-work/case-studies/cybersecurity-awareness-training',
     demoUrl: 'https://elearnify360-cybersecurity-awareness.netlify.app/',
   },
   {
@@ -247,32 +259,42 @@ const faqs = [
   },
 ]
 
-// Placeholder testimonials — swap for real client quotes.
-const testimonials = [
+// Real, approved client testimonials only. Add more objects here; the
+// carousel controls appear automatically once there is more than one.
+type Testimonial = {
+  quote: string
+  name: string
+  org: string
+  image?: string
+}
+
+const testimonials: Testimonial[] = [
   {
     quote:
-      "Everyone at eLearnify360 stands out for their professionalism, creativity, willingness to troubleshoot, and communication. We couldn't hope for a better collaboration partner.",
-    name: 'Amaya Cervino',
-    org: 'University of Southern California',
+      'eLearnify360 delivered outstanding courses using Storyline 360. The design was visually stunning, interactive and well-structured. Highly recommend eLearnify360 for top-quality e-learning development!',
+    name: 'Tommy Stapleton',
+    org: 'Founder of Power of Your Money, United States',
+    image: '/images/landing-page/testomonials/tommy-stapleton.jpg',
   },
   {
     quote:
-      'They took my messy notes and turned them into a course my team actually goes back to. Completion rates went up and the feedback from clients completely changed.',
-    name: 'James Miller',
-    org: 'Real Estate Brokerage, Toronto',
+      'Excellent quality, quick turnaround, great attention to detail. [eLearnify360] helped us with the creation of 50 courses and a short turnaround and delivered consistently high quality work, at good value, and on time.',
+    name: 'Sophie Nicolay Gwin',
+    org: 'Product Manager at Tribal Impact, United Kingdom',
+    image: '/images/landing-page/testomonials/sophie.jpg',
   },
   {
     quote:
-      'What they delivered looks like something a proper company built, not a side project. The AI presenter videos were a completely different level from what I expected.',
-    name: 'Priya Shah',
-    org: 'Leadership Coach, London',
+      '[eLearnify360] helped me organize and make my course meaningful and flowing in ways I had not properly realized before. So gifted in knowing what works and structuring things so the education and content is right.',
+    name: 'David Grover',
+    org: 'United States',
   },
 ]
 
 // Client names (text for now) — swap for real logos later.
 const brands = [
   'Clarity Financial',
-  'Power of Brown Money',
+  'Power of Your Money',
   'Tribal Impact',
   'The English Institute',
   'VISPERIO Performance',
@@ -284,18 +306,23 @@ const brands = [
 export default function HomePage() {
   return (
     <MotionConfig reducedMotion="user">
-      <Navbar />
-      <main className="min-h-screen bg-white text-slate-950">
-        <HeroSection />
-        <BenefitsBar />
-        <WhatWeDo />
-        <Industries />
-        <CaseStudies />
-        <DemoSection />
-        <TestimonialsSection />
-        <FaqSection />
-      </main>
-      <Footer />
+      {/* Aurora sits behind the navbar as well, so the floating glass bar
+          frosts over colour at the very top of the page, not plain white. */}
+      <div className="relative isolate">
+        <div aria-hidden="true" className="aurora absolute inset-0 -z-10" />
+        <Navbar />
+        <main className="min-h-screen text-slate-950">
+          <HeroSection />
+          <BenefitsBar />
+          <WhatWeDo />
+          <Industries />
+          <CaseStudies />
+          <DemoSection />
+          <TestimonialsSection />
+          <FaqSection />
+        </main>
+        <Footer />
+      </div>
     </MotionConfig>
   )
 }
@@ -356,14 +383,16 @@ function GalleryColumn({
 }) {
   return (
     <div
-      className={`flex flex-1 flex-col gap-4 pb-4 motion-reduce:animate-none ${
+      className={`flex flex-1 flex-col gap-3 pb-3 motion-reduce:animate-none lg:gap-4 lg:pb-4 ${
         direction === 'up' ? 'animate-gallery-up' : 'animate-gallery-down'
       } ${paused ? '[animation-play-state:paused]' : ''}`}
     >
-      {[...items, ...items].map((src, index) => (
+      {/* Four copies: the column scrolls by half (two sets), which keeps
+          it full even on tall tablet screens with smaller cards. */}
+      {[...items, ...items, ...items, ...items].map((src, index) => (
         <div
           key={`${src}-${index}`}
-          className="relative h-[280px] w-full flex-shrink-0 overflow-hidden rounded-2xl border border-white/50 shadow-xl shadow-indigo-950/10"
+          className="relative aspect-[6/5] w-full flex-shrink-0 overflow-hidden rounded-2xl border border-white/70 shadow-xl shadow-frame-glow/15 ring-4 ring-white/40"
         >
           {isVideo(src) ? (
             <video
@@ -380,7 +409,7 @@ function GalleryColumn({
               src={src}
               alt="Course preview"
               fill
-              sizes="(max-width: 1024px) 0px, 25vw"
+              sizes="(max-width: 767px) 0px, 25vw"
               className="object-cover"
             />
           )}
@@ -393,12 +422,12 @@ function GalleryColumn({
 function HeroSection() {
   const galleryRef = useRef<HTMLDivElement>(null)
   const shouldReduceMotion = useReducedMotion()
-  // null = follow the reduced-motion preference; true/false = visitor's explicit choice.
-  const [playChoice, setPlayChoice] = useState<boolean | null>(null)
   // null until the observer reports. The columns may start moving on first
   // paint (pure CSS), but videos only play once the reel is confirmed visible.
   // On phones the reel is display:none, never intersects, and loads no video.
   const [inView, setInView] = useState<boolean | null>(null)
+  // null = follow the reduced-motion preference; true/false = visitor's choice.
+  const [playChoice, setPlayChoice] = useState<boolean | null>(null)
   const playing = playChoice ?? !shouldReduceMotion
   const running = playing && inView === true
   const columnsPaused = !playing || inView === false
@@ -426,17 +455,17 @@ function HeroSection() {
   }, [running])
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-white via-wash-indigo to-wash-violet">
+    <section className="relative overflow-hidden">
       {/* Square grid background (kept from previous design) */}
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--grid-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--grid-line)_1px,transparent_1px)] bg-[size:44px_44px] opacity-60" />
 
-      {/* Infinite scrolling gallery — right half, desktop only. Server-rendered
+      {/* Infinite scrolling gallery — right side from tablet up. Server-rendered
           so it arrives with the headline, and fades in on the same beat. */}
       <div
         ref={galleryRef}
-        className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 animate-rise overflow-hidden px-4 motion-reduce:animate-none lg:block"
+        className="mask-fade-y pointer-events-none absolute inset-y-0 right-0 hidden w-[44%] animate-rise overflow-hidden px-3 motion-reduce:animate-none md:block lg:w-1/2 lg:px-4"
       >
-        <div className="flex h-full items-start gap-4">
+        <div className="flex h-full items-start gap-3 lg:gap-4">
           <GalleryColumn
             items={galleryColumnOne}
             direction="up"
@@ -448,32 +477,32 @@ function HeroSection() {
             paused={columnsPaused}
           />
         </div>
-        {/* Top & bottom fades to blend into the background */}
-        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-wash-violet to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-wash-violet to-transparent" />
-
-        {/* Reel control (WCAG 2.2.2: moving content can be paused) */}
-        <button
-          type="button"
-          onClick={() => setPlayChoice(!playing)}
-          aria-label={playing ? 'Pause course reel' : 'Play course reel'}
-          className="pointer-events-auto absolute bottom-6 right-8 z-10 inline-flex h-9 items-center gap-2 rounded-full border border-slate-200 bg-white/85 px-3.5 text-xs font-semibold text-slate-700 shadow-sm backdrop-blur transition-colors duration-150 hover:bg-white hover:text-brand-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
-        >
-          {playing ? (
-            <Pause className="h-3.5 w-3.5 fill-current" />
-          ) : (
-            <Play className="h-3.5 w-3.5 fill-current" />
-          )}
-          {playing ? 'Pause reel' : 'Play reel'}
-        </button>
       </div>
 
+      {/* Reel control (WCAG 2.2.2: moving content can be paused). Lives at
+          the hero level with z-20 so the full-width content layer below
+          cannot intercept clicks, and outside the reel's faded edge. */}
+      <button
+        type="button"
+        onClick={() => setPlayChoice(!playing)}
+        aria-label={playing ? 'Pause course reel' : 'Play course reel'}
+        aria-pressed={!playing}
+        className="glass absolute bottom-6 right-6 z-20 hidden h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold text-slate-700 transition-colors duration-150 hover:bg-white/80 hover:text-brand-text-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 md:inline-flex lg:right-8"
+      >
+        {playing ? (
+          <Pause className="h-3.5 w-3.5 fill-current" />
+        ) : (
+          <Play className="h-3.5 w-3.5 fill-current" />
+        )}
+        {playing ? 'Pause reel' : 'Play reel'}
+      </button>
+
       {/* Left content */}
-      <div className="relative mx-auto flex min-h-[calc(100vh-5rem)] max-w-[1440px] items-center px-6 lg:min-h-[calc(100vh-6rem)] lg:px-8">
-        <div className="max-w-xl py-16 lg:max-w-2xl">
+      <div className="relative mx-auto flex min-h-[min(calc(100vh-5rem),52rem)] max-w-[1440px] items-center px-6 lg:min-h-[min(calc(100vh-6rem),60rem)] lg:px-8">
+        <div className="max-w-xl py-16 md:max-w-[calc(56%-1rem)] lg:max-w-[calc(50%-1rem)] xl:max-w-2xl">
           <h1
             style={{ animationDelay: '50ms' }}
-            className="font-display animate-rise text-balance text-6xl leading-[0.98] motion-reduce:animate-none sm:text-7xl lg:text-8xl"
+            className="font-display animate-rise text-balance text-6xl leading-[0.98] motion-reduce:animate-none sm:text-7xl md:text-6xl lg:text-7xl xl:text-8xl"
           >
             <span className="hero-headline">
               Your course
@@ -500,7 +529,7 @@ function HeroSection() {
 
           <div
             style={{ animationDelay: '150ms' }}
-            className="mt-10 flex animate-rise flex-col gap-4 motion-reduce:animate-none sm:flex-row"
+            className="mt-10 flex animate-rise flex-col gap-4 motion-reduce:animate-none sm:flex-row sm:flex-wrap"
           >
             <Button
               asChild
@@ -512,30 +541,20 @@ function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <CalendarDays className="h-5 w-5" />
-                Book a 30-min call
+                Book a free call
               </a>
             </Button>
             <Button
               asChild
               size="lg"
               variant="outline"
-              className="h-14 rounded-full bg-white/70 px-8 text-base font-semibold backdrop-blur"
+              className="glass h-14 rounded-full px-8 text-base font-semibold hover:bg-white/80"
             >
-              <Link href="/work">
+              <a href="#how-it-works">
                 <PlayCircle className="h-5 w-5" />
                 See how it works
-              </Link>
+              </a>
             </Button>
-          </div>
-
-          <div
-            style={{ animationDelay: '200ms' }}
-            className="mt-12 animate-rise motion-reduce:animate-none"
-          >
-            <p className="text-sm font-semibold text-slate-700">
-              Senior team · Weekly syncs · 3–6 week delivery · LMS-ready
-            </p>
           </div>
         </div>
       </div>
@@ -575,10 +594,12 @@ function BenefitsBar() {
 
 function WhatWeDo() {
   const [active, setActive] = useState(0)
-  const item = whatWeDo[active]
 
   return (
-    <section className="bg-white pb-16 pt-16 lg:pb-16 lg:pt-20">
+    <section
+      id="services"
+      className="scroll-mt-24 pb-16 pt-16 lg:pb-16 lg:pt-20"
+    >
       <div className="mx-auto max-w-[1440px] px-6 lg:px-8">
         <div className="flex items-start justify-between gap-6">
           <motion.h2
@@ -590,17 +611,18 @@ function WhatWeDo() {
           >
             What we do
           </motion.h2>
-          <Link
-            href="/about"
-            className="mt-3 hidden shrink-0 items-center gap-1 text-sm font-medium text-brand-text transition-colors hover:text-brand-text-hover hover:underline sm:inline-flex"
+          <Button
+            asChild
+            variant="outline"
+            className="mt-2 hidden shrink-0 rounded-full px-5 sm:inline-flex"
           >
-            More about us <ArrowUpRight className="h-4 w-4" />
-          </Link>
+            <Link href="/about">More about us</Link>
+          </Button>
         </div>
 
         <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-2 lg:gap-20">
-          {/* Tabs */}
-          <div className="space-y-3">
+          {/* Tabs: on desktop the stack stretches to match the panel height */}
+          <div className="flex flex-col gap-3">
             {whatWeDo.map((tab, index) => {
               const isActive = index === active
               return (
@@ -608,10 +630,10 @@ function WhatWeDo() {
                   key={tab.title}
                   type="button"
                   onClick={() => setActive(index)}
-                  className={`group flex w-full items-center justify-between gap-4 rounded-2xl border px-5 py-5 text-left transition-colors duration-200 ${
+                  className={`group flex w-full items-center justify-between gap-4 rounded-2xl border px-5 py-[1.125rem] text-left transition-colors duration-200 lg:flex-1 lg:py-4 ${
                     isActive
-                      ? 'border-brand bg-brand-tint shadow-sm shadow-brand/10'
-                      : 'border-slate-200 bg-white hover:border-slate-300'
+                      ? 'border-brand bg-brand-tint/80 backdrop-blur-xl'
+                      : 'glass hover:border-brand-line'
                   }`}
                 >
                   <span
@@ -639,32 +661,46 @@ function WhatWeDo() {
             })}
           </div>
 
-          {/* Detail */}
-          <motion.div
-            key={active}
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease }}
-          >
-            <h3 className="font-display-sub text-balance text-2xl leading-snug text-slate-800 sm:text-3xl lg:text-4xl">
-              {item.heading}
-            </h3>
-            <p className="mt-6 max-w-xl text-pretty text-base leading-7 text-slate-600 sm:text-lg">
-              {item.description}
-            </p>
-            <p className="mt-9 text-sm font-medium text-slate-500">Services</p>
-            <div className="mt-3 flex flex-wrap gap-2.5">
-              {item.services.map((service) => (
-                <Link
-                  key={service.label}
-                  href={service.href}
-                  className="rounded-lg bg-brand-tint px-4 py-2 text-sm font-medium text-brand-text-hover transition-colors hover:bg-brand hover:text-brand-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+          {/* Detail: every panel sits in the same grid cell, so the card is
+              always as tall as the longest one (no jump between tabs, no
+              fixed min-height). Only the active panel is visible. */}
+          <div className="glass grid rounded-3xl p-8 lg:p-10">
+            {whatWeDo.map((panel, index) => {
+              const isActive = index === active
+              return (
+                <motion.div
+                  key={panel.title}
+                  aria-hidden={!isActive}
+                  initial={false}
+                  animate={
+                    isActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }
+                  }
+                  transition={{ duration: isActive ? 0.4 : 0, ease }}
+                  className={`[grid-area:1/1] ${isActive ? '' : 'invisible'}`}
                 >
-                  {service.label}
-                </Link>
-              ))}
-            </div>
-          </motion.div>
+                  <h3 className="font-display-sub text-balance text-2xl leading-snug text-slate-800 sm:text-3xl lg:text-4xl">
+                    {panel.heading}
+                  </h3>
+                  <p className="mt-6 max-w-xl text-pretty text-base leading-7 text-slate-600 sm:text-lg">
+                    {panel.description}
+                  </p>
+                  <p className="mt-9 text-sm font-medium text-slate-500">
+                    Services
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2.5">
+                    {panel.services.map((service) => (
+                      <span
+                        key={service}
+                        className="rounded-lg border border-white/80 bg-white/60 px-4 py-2 text-sm font-medium text-slate-700 shadow-[inset_0_1px_0_0_rgb(255_255_255/0.9)]"
+                      >
+                        {service}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>
@@ -738,11 +774,18 @@ function Industries() {
   }
 
   return (
-    <section className="bg-slate-50 pb-20 pt-10 lg:pb-24 lg:pt-14">
+    <section className="pb-20 pt-10 lg:pb-24 lg:pt-14">
       {/* Signature violet → light action blue, for icons on the dark photo scrim */}
       <svg aria-hidden width="0" height="0" className="absolute">
         <defs>
-          <linearGradient id="industryIconGradient" x1="0" y1="0" x2="1" y2="1">
+          <linearGradient
+            id="industryIconGradient"
+            gradientUnits="userSpaceOnUse"
+            x1="0"
+            y1="0"
+            x2="24"
+            y2="24"
+          >
             <stop offset="0%" style={{ stopColor: 'var(--icon-from)' }} />
             <stop offset="100%" style={{ stopColor: 'var(--icon-to)' }} />
           </linearGradient>
@@ -777,7 +820,7 @@ function Industries() {
       >
         <div
           ref={scrollerRef}
-          className="no-scrollbar flex gap-5 overflow-x-auto pr-5"
+          className="mask-fade-x no-scrollbar flex gap-5 overflow-x-auto pr-5"
         >
           {[...industries, ...industries].map((item, index) => {
             const Icon = item.icon
@@ -795,10 +838,13 @@ function Industries() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/55 to-slate-950/20" />
                 <div className="absolute inset-0 flex flex-col justify-end p-6">
-                  <Icon
-                    className="mb-4 h-8 w-8"
-                    stroke="url(#industryIconGradient)"
-                  />
+                  {/* Frosted icon chip, echoing the tiles in the Services menu */}
+                  <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-white/25 bg-white/15 shadow-[inset_0_1px_0_0_rgb(255_255_255/0.25)] backdrop-blur-md">
+                    <Icon
+                      className="h-6 w-6"
+                      stroke="url(#industryIconGradient)"
+                    />
+                  </span>
                   <h3 className="text-xl font-semibold text-white">
                     {item.name}
                   </h3>
@@ -811,16 +857,12 @@ function Industries() {
           })}
         </div>
 
-        {/* Edge fades */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-slate-50 to-transparent sm:w-24" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-slate-50 to-transparent sm:w-24" />
-
         {/* Manual scroll arrows */}
         <button
           type="button"
           aria-label="Scroll industries left"
           onClick={() => nudge(-1)}
-          className="absolute left-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-brand-line bg-white text-brand-text-hover shadow-lg transition-colors hover:border-brand hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+          className="glass absolute left-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-brand-text-hover transition-colors hover:border-brand hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -828,7 +870,7 @@ function Industries() {
           type="button"
           aria-label="Scroll industries right"
           onClick={() => nudge(1)}
-          className="absolute right-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-brand-line bg-white text-brand-text-hover shadow-lg transition-colors hover:border-brand hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+          className="glass absolute right-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-brand-text-hover transition-colors hover:border-brand hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
@@ -848,7 +890,7 @@ function TestimonialsSection() {
     .join('')
 
   return (
-    <section className="bg-white py-20 lg:py-28">
+    <section className="py-20 lg:py-28">
       <div className="mx-auto max-w-[1440px] px-6 lg:px-8">
         <div className="flex items-center justify-between gap-6">
           <motion.h2
@@ -861,29 +903,31 @@ function TestimonialsSection() {
             Testimonials
           </motion.h2>
 
-          <div className="flex flex-shrink-0 gap-3">
-            <button
-              type="button"
-              aria-label="Previous testimonial"
-              onClick={() => setIndex((i) => Math.max(0, i - 1))}
-              disabled={index === 0}
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-brand-line bg-white text-brand-text-hover transition-colors hover:border-brand hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-40 sm:h-14 sm:w-14"
-            >
-              <ArrowLeft className="h-5 w-5" />
-            </button>
-            <button
-              type="button"
-              aria-label="Next testimonial"
-              onClick={() => setIndex((i) => Math.min(total - 1, i + 1))}
-              disabled={index === total - 1}
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-brand-line bg-white text-brand-text-hover transition-colors hover:border-brand hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-40 sm:h-14 sm:w-14"
-            >
-              <ArrowRight className="h-5 w-5" />
-            </button>
-          </div>
+          {total > 1 && (
+            <div className="flex flex-shrink-0 gap-3">
+              <button
+                type="button"
+                aria-label="Previous testimonial"
+                onClick={() => setIndex((i) => Math.max(0, i - 1))}
+                disabled={index === 0}
+                className="flex h-12 w-12 items-center justify-center rounded-full border border-brand-line bg-white text-brand-text-hover transition-colors hover:border-brand hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-40 sm:h-14 sm:w-14"
+              >
+                <ArrowLeft className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next testimonial"
+                onClick={() => setIndex((i) => Math.min(total - 1, i + 1))}
+                disabled={index === total - 1}
+                className="flex h-12 w-12 items-center justify-center rounded-full border border-brand-line bg-white text-brand-text-hover transition-colors hover:border-brand hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-40 sm:h-14 sm:w-14"
+              >
+                <ArrowRight className="h-5 w-5" />
+              </button>
+            </div>
+          )}
         </div>
 
-        <div className="mt-12 min-h-[220px]">
+        <div className="glass mt-12 min-h-[260px] rounded-3xl p-8 lg:p-12">
           <motion.div
             key={index}
             initial={{ opacity: 0, y: 10 }}
@@ -891,9 +935,19 @@ function TestimonialsSection() {
             transition={{ duration: 0.4, ease }}
           >
             <div className="flex items-center gap-4">
-              <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-signature-indigo to-signature-violet text-lg font-semibold text-white">
-                {initials}
-              </div>
+              {active.image ? (
+                <Image
+                  src={active.image}
+                  alt={active.name}
+                  width={56}
+                  height={56}
+                  className="h-14 w-14 flex-shrink-0 rounded-full object-cover ring-2 ring-white"
+                />
+              ) : (
+                <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-signature-indigo to-signature-violet text-lg font-semibold text-white">
+                  {initials}
+                </div>
+              )}
               <div>
                 <p className="text-lg font-semibold text-slate-900">
                   {active.name}
@@ -911,15 +965,17 @@ function TestimonialsSection() {
         </div>
 
         {/* Progress bar */}
-        <div className="relative mt-10 h-px w-full bg-slate-200">
-          <div
-            className="absolute left-0 top-0 h-[3px] bg-brand transition-transform duration-500 ease-out"
-            style={{
-              width: `${100 / total}%`,
-              transform: `translate(${index * 100}%, -1px)`,
-            }}
-          />
-        </div>
+        {total > 1 && (
+          <div className="relative mt-10 h-px w-full bg-slate-200">
+            <div
+              className="absolute left-0 top-0 h-[3px] bg-brand transition-transform duration-500 ease-out"
+              style={{
+                width: `${100 / total}%`,
+                transform: `translate(${index * 100}%, -1px)`,
+              }}
+            />
+          </div>
+        )}
       </div>
     </section>
   )
@@ -936,7 +992,7 @@ function FaqSection() {
     })
 
   return (
-    <section className="bg-slate-50 py-20 lg:py-28">
+    <section className="py-20 lg:py-28">
       <div className="mx-auto max-w-[1440px] px-6 lg:px-8">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
@@ -956,10 +1012,7 @@ function FaqSection() {
                 if (i % 2 !== col) return null
                 const isOpen = open.has(i)
                 return (
-                  <div
-                    key={faq.q}
-                    className="rounded-2xl border border-slate-200 bg-white"
-                  >
+                  <div key={faq.q} className="glass rounded-2xl">
                     <button
                       type="button"
                       onClick={() => toggle(i)}
@@ -1027,7 +1080,7 @@ function CaseStudies() {
   }, [demoUrl])
 
   return (
-    <section className="bg-white py-20 lg:py-28">
+    <section className="py-20 lg:py-28">
       <div className="mx-auto max-w-[1440px] px-6 lg:px-8">
         <div className="flex items-start justify-between gap-6">
           <motion.h2
@@ -1066,7 +1119,7 @@ function CaseStudies() {
                 visible: { opacity: 1, y: 0 },
               }}
               transition={{ duration: 0.5, ease }}
-              className="group relative -mx-6 border-b border-slate-200 px-6 py-10 transition-colors duration-300 ease-out first:border-t hover:bg-slate-50 lg:-mx-8 lg:rounded-2xl lg:px-8 lg:py-12"
+              className="glass group relative mb-5 rounded-3xl p-6 transition-colors duration-300 ease-out hover:bg-white/75 lg:p-8"
             >
               {/* Whole-card click target (mouse convenience). Keyboard and
                   screen-reader users get the "Learn more" link instead, so
@@ -1077,18 +1130,18 @@ function CaseStudies() {
                 aria-hidden="true"
                 className="absolute inset-0 lg:rounded-2xl"
               />
-              <div className="grid gap-6 lg:grid-cols-[380px_1.05fr_0.95fr] lg:items-center lg:gap-12">
-                <div className="pointer-events-none relative aspect-[3/2] overflow-hidden rounded-xl bg-slate-100">
+              <div className="grid gap-6 md:grid-cols-2 md:gap-x-8 md:gap-y-4 xl:grid-cols-[380px_1.05fr_0.95fr] xl:items-center xl:gap-12">
+                <div className="pointer-events-none relative aspect-[3/2] overflow-hidden rounded-xl bg-slate-100 md:row-span-2 md:self-center xl:row-span-1">
                   <Image
                     src={study.image}
                     alt={study.title}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 380px"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 45vw, 380px"
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
                 </div>
 
-                <div>
+                <div className="md:self-end xl:self-auto">
                   <h3 className="font-title text-balance text-2xl leading-tight text-slate-900 sm:text-3xl">
                     {study.title}
                   </h3>
@@ -1100,11 +1153,11 @@ function CaseStudies() {
                   </Link>
                 </div>
 
-                <div>
+                <div className="md:self-start xl:self-auto">
                   <p className="text-pretty leading-relaxed text-slate-600">
                     {study.description}
                   </p>
-                  <div className="mt-6 flex gap-3">
+                  <div className="mt-6 flex flex-wrap gap-3">
                     <Button
                       asChild
                       variant="outline"
@@ -1178,10 +1231,11 @@ function CaseStudies() {
 }
 
 function DemoSection() {
-  const [playing, setPlaying] = useState(false)
-
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-white via-wash-indigo to-wash-violet px-6 pb-24 pt-16 lg:px-8 lg:pb-28 lg:pt-20">
+    <section
+      id="how-it-works"
+      className="relative scroll-mt-20 overflow-hidden px-6 pb-24 pt-16 lg:px-8 lg:pb-28 lg:pt-20"
+    >
       <div className="relative mx-auto max-w-4xl text-center">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
@@ -1201,53 +1255,18 @@ function DemoSection() {
         transition={{ duration: 0.8, ease }}
         className="relative mx-auto mt-14 max-w-5xl"
       >
-        <div className="rounded-[1.75rem] bg-gradient-to-br from-white/80 via-frame-mid/70 to-frame-end/60 p-2 shadow-2xl shadow-frame-glow/20 ring-1 ring-white/60">
-          <div className="relative aspect-video overflow-hidden rounded-3xl bg-slate-900">
-            {playing ? (
-              <video
-                src={DEMO_VIDEO}
-                poster={DEMO_POSTER}
-                autoPlay
-                controls
-                playsInline
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <button
-                type="button"
-                onClick={() => setPlaying(true)}
-                aria-label="Play the demo video"
-                className="group absolute inset-0 h-full w-full"
-              >
-                <Image
-                  src={DEMO_POSTER}
-                  alt="Watch how eLearnify360 builds your course"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 1024px"
-                  className="object-cover"
-                />
-                {/* Darkening overlay for contrast */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/10 to-slate-950/30" />
-
-                {/* Brand logo, top-left */}
-                <div className="absolute left-6 top-6">
-                  <Image
-                    src="/logo/logo-light.svg"
-                    alt="eLearnify360"
-                    width={170}
-                    height={34}
-                    unoptimized
-                    className="h-8 w-auto object-contain"
-                  />
-                </div>
-
-                {/* Center play button */}
-                <span className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-xl ring-8 ring-white/25 transition-transform duration-300 group-hover:scale-110 sm:h-24 sm:w-24">
-                  <Play className="ml-1 h-8 w-8 fill-brand-text text-brand-text" />
-                </span>
-              </button>
-            )}
-          </div>
+        <div className="glass rounded-[1.75rem] p-2.5">
+          <BrandVideoPlayer
+            src={DEMO_VIDEO}
+            poster={DEMO_POSTER}
+            posterAlt="Illustrated warehouse worker holding a box beside a colleague in a warehouse aisle"
+            captions={DEMO_CAPTIONS}
+            title="eLearnify360 video"
+            cta={{
+              label: 'Book a discovery call',
+              href: 'https://calendly.com/elearnify360/30min',
+            }}
+          />
         </div>
       </motion.div>
     </section>

@@ -52,8 +52,8 @@ Success is a client who launches a course their learners actually complete, with
 
 **Real and approved for public use (confirmed):**
 - Case studies and live demos: `/work` pages, images in `public/images/work/`, and the Netlify demo sites (cybersecurity awareness, AI fundamentals, intro to cryptocurrency, and others).
-- Client names and logos: the brands in the landing marquee (Clarity Financial, Power of Brown Money, Tribal Impact, The English Institute, VISPERIO Performance, QSE Institute, Rise Real Estate Academy, Allied Universal).
-- Real testimonials: approved client quotes exist. The three quotes currently in `page.tsx` are placeholders and must be replaced with the real ones, never shipped as-is.
+- Client names and logos: the brands in the landing marquee (Clarity Financial, Power of Your Money, Tribal Impact, The English Institute, VISPERIO Performance, QSE Institute, Rise Real Estate Academy, Allied Universal).
+- Real testimonials: approved client quotes exist. On the landing page (`HomePage.tsx`, branch design/frosted-glass as of 2026-12-23) the placeholders were removed; the first real quote is from Tommy Stapleton, Founder of Power of Your Money (photo: `public/images/landing-page/testomonials/tommy-stapleton.jpg`). Add further real quotes only.
 
 **Not available, do not fabricate:**
 - Metrics (courses built, completion rates, client counts, etc.). The `impactStats` in `page.tsx` are placeholders.

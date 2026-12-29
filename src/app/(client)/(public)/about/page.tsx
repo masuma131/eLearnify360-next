@@ -1,56 +1,95 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import Link from 'next/link'
-import { CalendarDays } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
-import { Button } from '@/components/ui/button'
-
-const CALENDLY_URL = 'https://calendly.com/elearnify360/30min'
-
-// PLACEHOLDER: stock photo standing in for a real studio or team photo
-// (portrait, ~1100×1400).
-const STUDIO_IMAGE =
-  '/images/landing-page/industries/Collaborative Coding in a Bright Office.png'
+const STUDIO_IMAGE = '/images/about/team-collaboration.png'
 
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'eLearnify360 is a custom eLearning studio in Toronto. One senior team builds interactive, LMS-ready courses people actually finish.',
+    'eLearnify360 is a custom eLearning studio in Toronto. One team builds interactive, LMS-ready courses people actually finish.',
   alternates: { canonical: '/about' },
   openGraph: { url: '/about' },
 }
 
-const steps = [
-  'Discovery call',
-  'Storyboard you sign off',
-  'Build, with weekly syncs',
-  'Launch in your LMS',
+// PLACEHOLDER copy throughout this page is marked; replace before launch.
+const beliefs = [
+  {
+    before: 'A course only works if people ',
+    mark: 'finish',
+    after: ' it.',
+    body: 'Placeholder: a sentence on designing for busy learners with short scenes and real decisions.',
+  },
+  {
+    before: 'One team, start to ',
+    mark: 'finish',
+    after: '.',
+    body: 'Placeholder: a sentence on the same people storyboarding, building, and publishing your course.',
+  },
+  {
+    before: 'AI where it helps, ',
+    mark: 'people',
+    after: ' where it matters.',
+    body: 'Placeholder: a sentence on AI for drafts and presenter video, always reviewed by the team.',
+  },
 ]
 
-function QuestionRow({
-  question,
-  children,
-}: {
-  question: string
-  children: React.ReactNode
-}) {
-  return (
-    <div className="grid gap-6 border-t border-slate-200 py-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:py-20">
-      <h2 className="font-display text-balance text-3xl leading-tight text-slate-900 sm:text-4xl lg:text-5xl">
-        {question}
-      </h2>
-      <div className="max-w-2xl text-pretty text-lg leading-8 text-slate-600 lg:pt-2 lg:text-xl lg:leading-9">
-        {children}
-      </div>
-    </div>
-  )
-}
+// Illustrated avatars (DiceBear "Notionists", generated to static SVGs).
+// Swap `image` for real photos when available.
+const team = [
+  {
+    name: 'Masuma B.',
+    role: 'Co-founder',
+    image: '/images/team/masuma-b.svg',
+    tint: 'from-indigo-100 to-indigo-50',
+  },
+  {
+    name: 'Saloni Bansal',
+    role: 'Co-founder',
+    image: '/images/team/saloni-bansal.svg',
+    tint: 'from-violet-100 to-violet-50',
+  },
+]
+
+const steps = [
+  {
+    title: 'Discovery',
+    body: 'We learn about your audience, goals, and content. A short call is all it takes to get aligned on scope and direction.',
+    number: 'text-indigo-300',
+    titleColor: 'text-slate-900',
+    textColor: 'text-slate-600',
+  },
+  {
+    title: 'Storyboard',
+    body: 'We map out the course structure and script. If you have existing content, we shape it into a learning flow. If not, we write it from scratch.',
+    number: 'text-violet-300',
+    titleColor: 'text-slate-900',
+    textColor: 'text-slate-600',
+  },
+  {
+    title: 'Build',
+    body: "We design and develop the course using the right tool for your needs, whether that's Storyline, Rise, iSpring, or something else.",
+    number: 'text-indigo-300',
+    titleColor: 'text-slate-900',
+    textColor: 'text-slate-600',
+  },
+  {
+    title: 'Deliver',
+    body: 'You receive a review-ready course. We incorporate feedback, finalise the build, and hand off files ready for your LMS.',
+    number: 'text-violet-300',
+    titleColor: 'text-slate-900',
+    textColor: 'text-slate-700',
+  },
+]
+
+const sectionTitle =
+  'font-display text-balance text-4xl text-slate-900 sm:text-5xl'
 
 export default function AboutPage() {
   return (
     <>
-      {/* First viewport */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-wash-indigo to-wash-violet">
+      {/* 1. Hero: original layout, with the "who we are" content folded in */}
+      <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--grid-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--grid-line)_1px,transparent_1px)] bg-[size:44px_44px] opacity-60" />
         <div className="relative mx-auto grid max-w-[1440px] items-center gap-14 px-6 py-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:px-8 lg:py-24">
           <div>
@@ -61,109 +100,167 @@ export default function AboutPage() {
               style={{ animationDelay: '60ms' }}
               className="mt-8 max-w-xl animate-rise text-pretty text-lg leading-8 text-slate-600 motion-reduce:animate-none lg:text-xl lg:leading-9"
             >
-              eLearnify360 is a custom eLearning studio in Toronto. One senior
-              team turns your expertise into interactive, LMS-ready training.
+              eLearnify360 is an eLearning team in Toronto. We turn what your
+              experts know into interactive, LMS-ready courses. No hand-offs, no
+              agency layers: the people you talk to are the people who build it.
             </p>
+
+            <dl
+              style={{ animationDelay: '120ms' }}
+              className="mt-10 grid max-w-2xl animate-rise gap-6 border-t border-slate-300/70 pt-8 motion-reduce:animate-none sm:grid-cols-3"
+            >
+              <div>
+                <dt className="font-title text-base text-slate-900">
+                  One team
+                </dt>
+                <dd className="mt-1 text-sm leading-6 text-slate-600">
+                  Content, design, build, video, and LMS under one roof.
+                </dd>
+              </div>
+              <div>
+                <dt className="font-title text-base text-slate-900">
+                  North America
+                </dt>
+                <dd className="mt-1 text-sm leading-6 text-slate-600">
+                  HR and L&amp;D teams, from our base in Toronto.
+                </dd>
+              </div>
+              <div>
+                <dt className="font-title text-base text-slate-900">
+                  Largest project
+                </dt>
+                <dd className="mt-1 text-sm leading-6 text-slate-600">
+                  50 courses, delivered for a single client.
+                </dd>
+              </div>
+            </dl>
           </div>
 
           <div
             style={{ animationDelay: '120ms' }}
-            className="relative mx-auto aspect-[4/5] w-full max-w-[420px] animate-rise overflow-hidden rounded-3xl shadow-xl shadow-frame-glow/10 motion-reduce:animate-none lg:mr-0"
+            className="glass mx-auto w-full max-w-[440px] animate-rise rounded-[2rem] p-2.5 motion-reduce:animate-none lg:mr-0"
           >
-            <Image
-              src={STUDIO_IMAGE}
-              alt="A small team working together at a desk"
-              fill
-              priority
-              sizes="(max-width: 1024px) 90vw, 420px"
-              className="object-cover object-[40%_center]"
-            />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
+              <Image
+                src={STUDIO_IMAGE}
+                alt="Three people reviewing course storyboards and a laptop at a desk, with the Toronto skyline behind them"
+                fill
+                priority
+                sizes="(max-width: 1024px) 90vw, 440px"
+                className="object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* The buyer's questions */}
-      <section className="bg-white">
+      {/* 3. What we believe: three glass cards */}
+      <section className="py-16 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-6 lg:px-8">
-          <QuestionRow question="Who are you?">
-            <p>
-              A senior eLearning team based in Toronto, working with HR and
-              L&amp;D teams across North America. We write, design, build, and
-              publish your courses and training video, all within one team.
-            </p>
-          </QuestionRow>
-
-          <QuestionRow question="Why trust you with our training?">
-            <p>
-              Because we judge a course by whether people finish it. We design
-              short, scenario-based lessons around the decisions your people
-              actually make, and every piece of AI-assisted content is checked
-              by our team before you see it.
-            </p>
-            <div className="relative mt-10 aspect-[16/10] overflow-hidden rounded-2xl bg-slate-100">
-              <Image
-                src="/images/work/employee-onboarding.png"
-                alt="A screen from an employee onboarding course we built"
-                fill
-                sizes="(max-width: 1024px) 100vw, 640px"
-                className="object-cover"
-              />
-            </div>
-          </QuestionRow>
-
-          <QuestionRow question="How do you work?">
-            <ol className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-3">
-              {steps.map((step, i) => (
-                <li key={step} className="flex items-center gap-3">
-                  <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-brand-tint text-sm font-semibold tabular-nums text-brand-text">
-                    {i + 1}
+          <h2 className={sectionTitle}>What we believe</h2>
+          <ul className="mt-12 grid gap-5 lg:grid-cols-3">
+            {beliefs.map((belief, i) => (
+              <li
+                key={belief.mark + i}
+                className="glass flex flex-col justify-between gap-10 rounded-3xl p-8 lg:p-10"
+              >
+                <p className="text-balance text-2xl font-normal leading-snug tracking-[-0.015em] text-slate-800 lg:text-[1.75rem]">
+                  {belief.before}
+                  <span className="hero-mark" style={{ animation: 'none' }}>
+                    {belief.mark}
                   </span>
-                  <span className="font-medium text-slate-900">{step}</span>
-                  {i < steps.length - 1 && (
-                    <span
-                      aria-hidden="true"
-                      className="hidden text-slate-300 sm:inline"
-                    >
-                      /
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ol>
-            <p className="mt-6">
-              You talk to the people doing the work at every stage. Most
-              projects take three to six weeks.
-            </p>
-          </QuestionRow>
+                  {belief.after}
+                </p>
+                <p className="text-pretty border-t border-white/80 pt-6 leading-7 text-slate-600">
+                  {belief.body}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-          <QuestionRow question="What happens next?">
-            <p>
-              Book a free 30-minute call. You&apos;ll leave with a clear plan
-              and an honest estimate.
-            </p>
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-              <Button
-                asChild
-                size="lg"
-                className="h-14 rounded-full bg-brand px-8 text-base font-semibold text-brand-ink shadow-lg shadow-brand/30 hover:bg-brand-hover"
-              >
-                <a
-                  href={CALENDLY_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <CalendarDays className="h-5 w-5" />
-                  Book a 30-min call
-                </a>
-              </Button>
-              <Link
-                href="/contact"
-                className="text-base font-medium text-brand-text underline-offset-4 hover:underline"
-              >
-                or send us a brief
-              </Link>
+      {/* 4. The team (placeholder) */}
+      <section className="py-16 lg:py-24">
+        <div className="mx-auto grid max-w-[1440px] gap-12 px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:px-8">
+          <div>
+            <h2 className={sectionTitle}>The team</h2>
+            <div className="mt-5 max-w-md space-y-4 text-pretty text-lg leading-8 text-slate-600">
+              <p>
+                eLearnify360 is led by its two co-founders. Masuma has spent
+                over four years as an instructional designer and brings a
+                background in software engineering, helping clients turn their
+                expertise into courses that work.
+              </p>
+              <p>
+                Saloni brings experience in eLearning development and in running
+                the business side of every project. Together they lead the work
+                and deliver it with the wider eLearnify360 team.
+              </p>
             </div>
-          </QuestionRow>
+          </div>
+          <ul className="grid gap-5 sm:grid-cols-2">
+            {team.map((member) => (
+              <li key={member.name} className="glass rounded-3xl p-2.5">
+                <div
+                  className={`relative aspect-square overflow-hidden rounded-[1.25rem] bg-gradient-to-b ${member.tint}`}
+                >
+                  <Image
+                    src={member.image}
+                    alt={`Illustrated portrait of ${member.name}`}
+                    fill
+                    unoptimized
+                    sizes="(max-width: 640px) 100vw, 380px"
+                    className="object-contain object-bottom"
+                  />
+                </div>
+                <div className="px-3 pb-3 pt-4">
+                  <p className="font-title text-lg text-slate-900">
+                    {member.name}
+                  </p>
+                  <p className="mt-0.5 text-sm text-slate-600">{member.role}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 5. How we work: four tinted step cards */}
+      <section className="py-16 lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-6 lg:px-8">
+          <h2 className={sectionTitle}>How we work</h2>
+          <ol className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            {steps.map((step, i) => (
+              <li key={step.title} className="glass relative rounded-3xl p-8">
+                <span
+                  aria-hidden="true"
+                  className={`font-display relative block text-5xl tabular-nums ${step.number}`}
+                >
+                  0{i + 1}
+                </span>
+                <h3
+                  className={`font-title relative mt-5 text-2xl ${step.titleColor}`}
+                >
+                  <span className="sr-only">Step {i + 1}: </span>
+                  {step.title}
+                </h3>
+                <p
+                  className={`relative mt-3 text-pretty leading-7 ${step.textColor}`}
+                >
+                  {step.body}
+                </p>
+                {i < steps.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="glass absolute -right-[calc(2rem+1px)] top-1/2 z-10 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-brand-text lg:flex"
+                  >
+                    <ArrowRight className="h-4 w-4" />
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
     </>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Analytics } from '@vercel/analytics/next'
 import { Schibsted_Grotesk } from 'next/font/google'
 import localFont from 'next/font/local'
 import './globals.css'
@@ -78,7 +79,11 @@ export default function RootLayout({
           <script dangerouslySetInnerHTML={{ __html: devThemeOverride }} />
         )}
       </head>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        {children}{' '}
+        {/* Cookie-free visit statistics (see the privacy policy, sections 2.3 and 8) */}
+        <Analytics />
+      </body>
     </html>
   )
 }

@@ -39,7 +39,7 @@ function check(key: Key, value: string): string | undefined {
 // Filled field with a label that sits inside and floats up once there is a
 // value or focus (a real <label>, not a placeholder).
 const fieldClass =
-  'peer block w-full rounded-2xl border border-slate-200/80 bg-white/90 px-6 pb-3 pt-7 text-base text-slate-900 outline-none transition-colors placeholder:text-transparent hover:border-brand-line focus:border-brand focus:bg-white focus-visible:ring-4 focus-visible:ring-brand/15 aria-[invalid=true]:border-red-600 aria-[invalid=true]:bg-white'
+  'peer block w-full rounded-2xl border border-white/80 bg-white/70 px-6 pb-3 pt-7 text-base text-slate-900 outline-none transition-colors placeholder:text-transparent hover:border-brand-line focus:border-brand focus:bg-white focus-visible:ring-4 focus-visible:ring-brand/15 aria-[invalid=true]:border-red-600 aria-[invalid=true]:bg-white'
 const labelClass =
   'pointer-events-none absolute left-6 top-2.5 text-xs font-medium text-slate-600 transition-all peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:font-normal peer-focus:top-2.5 peer-focus:translate-y-0 peer-focus:text-xs peer-focus:font-medium peer-focus:text-brand-text'
 
@@ -103,7 +103,7 @@ export default function ContactForm() {
 
   if (status === 'sent') {
     return (
-      <div role="status" className="max-w-xl">
+      <div role="status" className="glass rounded-3xl p-8 sm:p-12">
         <CheckCircle2 className="h-10 w-10 text-brand-text" />
         <h2
           ref={successRef}
@@ -140,7 +140,7 @@ export default function ContactForm() {
       onSubmit={onSubmit}
       noValidate
       aria-label="Contact form"
-      className="w-full"
+      className="glass w-full rounded-3xl p-6 sm:p-10"
     >
       <p className="max-w-xl text-pretty text-xl leading-8 text-slate-600">
         Fill in the form and we&apos;ll get back to you within one business day.
