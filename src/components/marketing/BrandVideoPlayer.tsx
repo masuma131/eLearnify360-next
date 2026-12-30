@@ -86,19 +86,53 @@ export default function BrandVideoPlayer({
   }, [playing])
 
   // ── Captions: render the active cue ourselves so it matches the brand ──
+  // The browser's own captions must stay hidden or they show up twice. Phones
+  // can switch them back on by themselves (iOS follows the system caption
+  // setting), so watch for that rather than hiding them only once. The one
+  // exception is the iPhone's native full screen player, which can't show ours.
+  const captionsOnRef = useRef(captionsOn)
+  useEffect(() => {
+    captionsOnRef.current = captionsOn
+  }, [captionsOn])
+
   useEffect(() => {
     const video = videoRef.current
-    if (!started || !video || !captions) return
-    const track = video.textTracks[0]
-    if (!track) return
-    track.mode = 'hidden'
+    const track = video?.textTracks[0]
+    if (!video || !track || !captions) return
+    let nativeFullscreen = false
+
+    const keepHidden = () => {
+      if (!nativeFullscreen && track.mode !== 'hidden') track.mode = 'hidden'
+    }
     const onCue = () => {
       const active = track.activeCues?.[0] as VTTCue | undefined
       setCue(active ? active.text : '')
     }
+    const onNativeEnter = () => {
+      nativeFullscreen = true
+      track.mode = captionsOnRef.current ? 'showing' : 'hidden'
+    }
+    const onNativeExit = () => {
+      // Keep whatever the visitor chose in the iPhone's own captions menu
+      setCaptionsOn(track.mode === 'showing')
+      nativeFullscreen = false
+      keepHidden()
+    }
+
+    keepHidden()
     track.addEventListener('cuechange', onCue)
-    return () => track.removeEventListener('cuechange', onCue)
-  }, [started, captions])
+    video.textTracks.addEventListener('change', keepHidden)
+    video.addEventListener('playing', keepHidden)
+    video.addEventListener('webkitbeginfullscreen', onNativeEnter)
+    video.addEventListener('webkitendfullscreen', onNativeExit)
+    return () => {
+      track.removeEventListener('cuechange', onCue)
+      video.textTracks.removeEventListener('change', keepHidden)
+      video.removeEventListener('playing', keepHidden)
+      video.removeEventListener('webkitbeginfullscreen', onNativeEnter)
+      video.removeEventListener('webkitendfullscreen', onNativeExit)
+    }
+  }, [captions])
 
   // Metadata can load before hydration attaches onLoadedMetadata; read it.
   useEffect(() => {
@@ -160,12 +194,11 @@ export default function BrandVideoPlayer({
     } else if (wrap.requestFullscreen) {
       wrap.requestFullscreen().catch(() => {})
     } else if (video.webkitEnterFullscreen) {
-      // iPhone: only the native player can go fullscreen. Show its captions.
-      const track = video.textTracks[0]
-      if (track && captionsOn) track.mode = 'showing'
+      // iPhone: only the native player can go fullscreen. The captions effect
+      // switches to its captions while it is open.
       video.webkitEnterFullscreen()
     }
-  }, [captionsOn])
+  }, [])
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (!started) return
@@ -296,7 +329,6 @@ export default function BrandVideoPlayer({
             src={captions}
             srcLang="en"
             label="English"
-            default
           />
         )}
       </video>
