@@ -59,7 +59,9 @@ export async function POST(request: Request) {
 
     const resend = new Resend(process.env.RESEND_API_KEY)
     const { data, error } = await resend.emails.send({
-      from: 'onboarding@resend.dev',
+      // Resend's test sender only delivers to the account owner's own inbox.
+      // Set CONTACT_FROM once elearnify360.com is verified in Resend.
+      from: process.env.CONTACT_FROM || 'onboarding@resend.dev',
       to: contactEmail,
       subject: `New brief: ${interest || 'General enquiry'} (${name})`,
       replyTo: email,

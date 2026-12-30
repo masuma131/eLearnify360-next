@@ -1,7 +1,10 @@
 'use client'
 
-import { useId, useRef, useState } from 'react'
-import { ArrowUpRight, CheckCircle2, Loader2 } from 'lucide-react'
+import { useEffect, useId, useRef, useState } from 'react'
+import Link from 'next/link'
+import { ArrowUpRight, Loader2 } from 'lucide-react'
+
+import Stax from '@/components/marketing/Stax'
 
 const EMAIL = 'info@elearnify360.com'
 
@@ -54,6 +57,17 @@ export default function ContactForm() {
     'idle'
   )
 
+  // The success card is much shorter than the form, so bring all of it into
+  // view rather than letting focus scroll only as far as the heading.
+  useEffect(() => {
+    if (status !== 'sent') return
+    const heading = successRef.current
+    heading?.focus({ preventScroll: true })
+    heading
+      ?.closest('[data-contact-sent]')
+      ?.scrollIntoView({ block: 'center', behavior: 'instant' })
+  }, [status])
+
   const onChange =
     (key: keyof Fields) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -95,7 +109,6 @@ export default function ContactForm() {
       setStatus('sent')
       setFields(empty)
       setTouched({})
-      requestAnimationFrame(() => successRef.current?.focus())
     } catch {
       setStatus('failed')
     }
@@ -103,8 +116,12 @@ export default function ContactForm() {
 
   if (status === 'sent') {
     return (
-      <div role="status" className="glass rounded-3xl p-8 sm:p-12">
-        <CheckCircle2 className="h-10 w-10 text-brand-text" />
+      <div
+        role="status"
+        data-contact-sent
+        className="glass rounded-3xl p-8 sm:p-12"
+      >
+        <Stax mood="cheering" className="-ml-3 w-40 sm:w-48" />
         <h2
           ref={successRef}
           tabIndex={-1}
@@ -266,12 +283,12 @@ export default function ContactForm() {
 
       <p className="mt-6 text-sm leading-6 text-slate-600">
         By sending this form you agree to our{' '}
-        <a
+        <Link
           href="/privacy"
           className="text-slate-700 underline underline-offset-2 hover:text-brand-text-hover"
         >
           Privacy Policy
-        </a>
+        </Link>
         . We only use your details to reply.
       </p>
 

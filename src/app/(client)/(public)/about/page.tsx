@@ -12,25 +12,24 @@ export const metadata: Metadata = {
   openGraph: { url: '/about' },
 }
 
-// PLACEHOLDER copy throughout this page is marked; replace before launch.
 const beliefs = [
   {
     before: 'A course only works if people ',
     mark: 'finish',
     after: ' it.',
-    body: 'Placeholder: a sentence on designing for busy learners with short scenes and real decisions.',
+    body: 'Your team is busy. We design short scenes and real decisions, so people stay with the course and remember what to do at work.',
   },
   {
     before: 'One team, start to ',
     mark: 'finish',
     after: '.',
-    body: 'Placeholder: a sentence on the same people storyboarding, building, and publishing your course.',
+    body: 'The people who storyboard your course also build it and get it ready for your LMS. Nothing gets lost between teams.',
   },
   {
     before: 'AI where it helps, ',
     mark: 'people',
     after: ' where it matters.',
-    body: 'Placeholder: a sentence on AI for drafts and presenter video, always reviewed by the team.',
+    body: 'We use AI to speed up drafts and presenter video. Our team reviews all of it before it reaches your learners.',
   },
 ]
 
@@ -158,11 +157,11 @@ export default function AboutPage() {
       <section className="py-16 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-6 lg:px-8">
           <h2 className={sectionTitle}>What we believe</h2>
-          <ul className="mt-12 grid gap-5 lg:grid-cols-3">
+          <ul className="mt-12 grid gap-5 lg:grid-cols-3 lg:grid-rows-[auto_auto]">
             {beliefs.map((belief, i) => (
               <li
                 key={belief.mark + i}
-                className="glass flex flex-col justify-between gap-10 rounded-3xl p-8 lg:p-10"
+                className="glass grid gap-y-8 rounded-3xl p-8 lg:row-span-2 lg:grid-rows-subgrid lg:p-10"
               >
                 <p className="text-balance text-2xl font-normal leading-snug tracking-[-0.015em] text-slate-800 lg:text-[1.75rem]">
                   {belief.before}
@@ -171,7 +170,7 @@ export default function AboutPage() {
                   </span>
                   {belief.after}
                 </p>
-                <p className="text-pretty border-t border-white/80 pt-6 leading-7 text-slate-600">
+                <p className="text-pretty border-t border-slate-300/70 pt-6 leading-7 text-slate-600">
                   {belief.body}
                 </p>
               </li>

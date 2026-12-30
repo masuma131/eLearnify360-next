@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { ArrowUpRight, Check, ChevronRight, Plus } from 'lucide-react'
 
 import LoopVideo from '@/components/marketing/LoopVideo'
+import StaxStep from '@/components/marketing/StaxStep'
 import { Button } from '@/components/ui/button'
 
 import TransformStrip from './TransformStrip'
@@ -38,25 +39,25 @@ const storyboardFrames = [
 const steps = [
   {
     title: 'Discovery',
+    stax: 'thinking',
     body: 'A short call to agree on your audience, goals, and scope.',
-    deliverable: 'A proposal with scope, milestones, and timeline',
   },
   {
     title: 'Storyboard',
+    stax: 'building',
     body: 'We shape your content into a learning flow, or write it from scratch.',
-    deliverable: 'A script and storyboard to review',
   },
   {
     title: 'Build',
+    stax: 'laptop',
     body: 'We build in Storyline 360, Rise 360, or custom code.',
-    deliverable: 'Review builds, with your feedback rounds',
   },
   {
     title: 'Deliver',
+    stax: 'cheering',
     body: 'We finalise the course and test it for your LMS.',
-    deliverable: 'A SCORM or xAPI package, plus source files',
   },
-]
+] as const
 
 const examples = [
   {
@@ -287,28 +288,25 @@ export default function ElearningContentDevelopmentPage() {
                 key={step.title}
                 className="flex flex-col border-white/80 p-8 max-lg:[&:not(:last-child)]:border-b lg:[&:not(:last-child)]:border-r md:max-lg:[&:nth-child(odd)]:border-r"
               >
-                <span
-                  aria-hidden="true"
-                  className="font-display text-4xl tabular-nums text-brand-text/40"
-                >
-                  {i + 1}
-                </span>
+                <div className="flex items-start justify-between">
+                  <span
+                    aria-hidden="true"
+                    className="font-display text-4xl tabular-nums text-brand-text/40"
+                  >
+                    {i + 1}
+                  </span>
+                  <StaxStep
+                    mood={step.stax}
+                    delay={i * 400}
+                    className="-mr-2 -mt-2 w-32"
+                  />
+                </div>
                 <h3 className="font-title mt-4 text-2xl text-slate-900">
                   <span className="sr-only">Step {i + 1}: </span>
                   {step.title}
                 </h3>
-                <p className="mt-3 flex-1 text-pretty leading-7 text-slate-600">
+                <p className="mt-3 text-pretty leading-7 text-slate-600">
                   {step.body}
-                </p>
-                <p className="mt-6 flex items-start gap-2.5 rounded-xl bg-brand-tint/70 px-4 py-3 text-sm leading-6 text-slate-700">
-                  <Check
-                    aria-hidden="true"
-                    className="mt-1 h-4 w-4 flex-shrink-0 text-brand-text"
-                  />
-                  <span>
-                    <span className="sr-only">You receive: </span>
-                    {step.deliverable}
-                  </span>
                 </p>
               </li>
             ))}
